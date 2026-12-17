@@ -101,8 +101,14 @@
 
   .hero-3d{position:relative;display:flex;justify-content:center;align-items:center;height:520px;}
   #hero-canvas{position:relative;width:100%;height:100%;display:block;border-radius:24px;overflow:hidden;background:#070714;box-shadow:var(--shadow-strong);}
-  .hero-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;color:var(--text-dim);font-family:var(--ff-mono);font-size:14px;}
-  .hero-fallback div{width:140px;height:140px;border:2px dashed var(--border);border-radius:20px;background:radial-gradient(circle at 30% 30%,rgba(34,211,238,0.12),transparent 60%);animation:float 6s ease-in-out infinite;}
+  .hero-fallback{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;gap:20px;color:var(--text-dim);font-family:var(--ff-mono);font-size:14px;}
+  .hero-fallback .fb-3d{position:relative;width:220px;height:260px;perspective:1000px;transform-style:preserve-3d;}
+  .hero-fallback .fb-dev{position:absolute;inset:0;width:100%;height:100%;transform-style:preserve-3d;transition:transform 150ms ease;}
+  .hero-fallback .fb-screen{position:absolute;inset:12px;background:#1a1a2e;border:2px solid #22d3ee;border-radius:14px;box-shadow:0 0 30px rgba(34,211,238,0.35);transform:translateZ(12px);}
+  .hero-fallback .fb-base{position:absolute;bottom:-14px;left:30%;right:30%;height:20px;background:#334155;border-radius:10px;transform:translateZ(-8px);box-shadow:0 12px 24px rgba(0,0,0,0.4);}
+  .hero-fallback .fb-ring{position:absolute;inset:-28px;border:2px solid #8b5cf6;border-radius:50%;transform:translateZ(-40px) rotateX(60deg);opacity:0.5;}
+  .hero-fallback .fb-texto{margin-top:10px;color:var(--accent);font-weight:700;letter-spacing:0.1em;}
+  .hero-fallback div.fb-pixel{width:140px;height:140px;border:2px dashed var(--border);border-radius:20px;background:radial-gradient(circle at 30% 30%,rgba(34,211,238,0.12),transparent 60%);animation:float 6s ease-in-out infinite;}
   @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
 
   /* ============ Seções ============ */
@@ -238,10 +244,18 @@
             <a href="#obras" class="btn btn-ghost">Ver obras</a>
           </div>
         </div>
-        <div class="hero-3d" aria-label="mockup 3D flutuante" role="img" aria-roledescription="obra 3D">
+        <div class="hero-3d" aria-label="mockup 3D flutuante" role="img" aria-roledescription="obra 3D" id="hero3d">
           <canvas id="hero-canvas"></canvas>
           <div class="hero-fallback" id="hero-fallback">
-            <div></div><span>preview 3D indisponível</span>
+            <div class="fb-3d">
+              <div class="fb-dev">
+                <div class="fb-screen"></div>
+                <div class="fb-base"></div>
+                <div class="fb-ring"></div>
+              </div>
+            </div>
+            <div class="fb-texto">3D em CSS — WebGL indisponível</div>
+            <div class="fb-pixel"></div>
           </div>
         </div>
       </div>
@@ -380,7 +394,9 @@
     (function(){
       const canvas = document.getElementById('hero-canvas');
       const fallback = document.getElementById('hero-fallback');
-      const fallbackMsg = fallback ? fallback.querySelector('span') : null;
+      const container = document.getElementById('hero3d');
+      const fallbackMsg = fallback ? fallback.querySelector('.fb-texto') : null;
+      const fbDev = fallback ? fallback.querySelector('.fb-dev') : null;
       let scene,camera,renderer,obj,particles,mouse={x:0,y:0},raf;
       let loaded=false, retry=0;
       const MAX_RETRY=5;
@@ -389,6 +405,15 @@
         if(fallbackMsg && msg) fallbackMsg.textContent=msg;
       }
       function hideFallback(){ if(fallback) fallback.style.display='none'; }
+      // mouse relativo ao container do 3D (não à janela inteira)
+      function updateMouse(e){
+        if(!container) return;
+        const r=container.getBoundingClientRect();
+        const cx=(e.clientX-r.left)/r.width-0.5;
+        const cy=(e.clientY-r.top)/r.height-0.5;
+        mouse.x=cx*1.4;
+        mouse.y=cy*1.4;
+      }
       function initThree(){
         if(!canvas || typeof THREE==='undefined'){ showFallback('Three.js não carregou'); return; }
         // espera o canvas ter tamanho real (CSS pode ainda não estar aplicado)
@@ -399,7 +424,7 @@
         // verifica suporte a WebGL
         let gl;
         try{ gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl'); }catch(e){ gl=null; }
-        if(!gl){ showFallback('WebGL não disponível neste navegador'); return; }
+        if(!gl){ showFallback('WebGL não disponível — visual 3D em CSS'); return; }
         try{
           scene=new THREE.Scene();
           camera=new THREE.PerspectiveCamera(45,canvas.clientWidth/canvas.clientHeight||1,0.1,100);
@@ -441,15 +466,19 @@
         }
       }
       function animate(){
-        if(!loaded) return;
-        const t=performance.now()*0.001;
-        if(obj){
+        if(loaded && obj){
+          const t=performance.now()*0.001;
           obj.rotation.y=Math.sin(t*0.35)*0.18 + mouse.x*0.12;
           obj.rotation.x=Math.cos(t*0.25)*0.10 + mouse.y*0.10;
           obj.position.y=Math.sin(t*1.2)*0.12;
+          if(particles){ particles.rotation.y=t*0.06; particles.rotation.x=Math.sin(t*0.4)*0.08; }
+          renderer.render(scene,camera);
         }
-        if(particles){ particles.rotation.y=t*0.06; particles.rotation.x=Math.sin(t*0.4)*0.08; }
-        renderer.render(scene,camera);
+        // anima fallback CSS 3D quando WebGL não está ativo
+        if(fbDev && !loaded){
+          const t=performance.now()*0.001;
+          fbDev.style.transform=`rotateX(${(10+mouse.y*30)}deg) rotateY(${(mouse.x*40)}deg) translateY(${Math.sin(t*1.2)*8}px)`;
+        }
         raf=requestAnimationFrame(animate);
       }
       function resize(){
@@ -458,7 +487,7 @@
         camera.updateProjectionMatrix();
         renderer.setSize(canvas.clientWidth,canvas.clientHeight);
       }
-      window.addEventListener('mousemove',(e)=>{ mouse.x=(e.clientX/window.innerWidth-0.5)*1.4; mouse.y=(e.clientY/window.innerHeight-0.5)*1.4; });
+      window.addEventListener('mousemove',updateMouse);
       window.addEventListener('resize',resize);
       // Tenta Three.js local primeiro, depois CDN como fallback
       const THREESRC='./assets/js/three.min.js';
