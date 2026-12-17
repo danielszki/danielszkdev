@@ -380,15 +380,26 @@
     (function(){
       const canvas = document.getElementById('hero-canvas');
       const fallback = document.getElementById('hero-fallback');
+      const fallbackMsg = fallback ? fallback.querySelector('span') : null;
       let scene,camera,renderer,obj,particles,mouse={x:0,y:0},raf;
-      let loaded=false;
+      let loaded=false, retry=0;
+      const MAX_RETRY=5;
+      function showFallback(msg){
+        if(fallback){ fallback.style.display='flex'; }
+        if(fallbackMsg && msg) fallbackMsg.textContent=msg;
+      }
+      function hideFallback(){ if(fallback) fallback.style.display='none'; }
       function initThree(){
-        if(!canvas || typeof THREE==='undefined'){ showFallback(); return; }
-        // verifica suporte a WebGL antes de tentar criar o renderer
-        try{
-          const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-          if(!gl){ showFallback(); return; }
-        }catch(e){ showFallback(); return; }
+        if(!canvas || typeof THREE==='undefined'){ showFallback('Three.js não carregou'); return; }
+        // espera o canvas ter tamanho real (CSS pode ainda não estar aplicado)
+        if(canvas.clientWidth===0 || canvas.clientHeight===0){
+          if(retry<MAX_RETRY){ retry++; setTimeout(initThree,150); return; }
+          showFallback('Canvas sem tamanho'); return;
+        }
+        // verifica suporte a WebGL
+        let gl;
+        try{ gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl'); }catch(e){ gl=null; }
+        if(!gl){ showFallback('WebGL não disponível neste navegador'); return; }
         try{
           scene=new THREE.Scene();
           camera=new THREE.PerspectiveCamera(45,canvas.clientWidth/canvas.clientHeight||1,0.1,100);
@@ -422,13 +433,13 @@
           const mat=new THREE.PointsMaterial({color:0x22d3ee,size:0.04,transparent:true,opacity:0.55,sizeAttenuation:true});
           particles=new THREE.Points(geo,mat); scene.add(particles);
           loaded=true;
+          hideFallback();
           animate();
         }catch(e){
           console.error('Three.js init error:',e);
-          showFallback();
+          showFallback('Erro ao iniciar 3D');
         }
       }
-      function showFallback(){ if(fallback) fallback.style.display='flex'; }
       function animate(){
         if(!loaded) return;
         const t=performance.now()*0.001;
@@ -449,15 +460,15 @@
       }
       window.addEventListener('mousemove',(e)=>{ mouse.x=(e.clientX/window.innerWidth-0.5)*1.4; mouse.y=(e.clientY/window.innerHeight-0.5)*1.4; });
       window.addEventListener('resize',resize);
-      // Tenta Three.js local primeiro (funciona sem CDN), depois CDN como fallback
+      // Tenta Three.js local primeiro, depois CDN como fallback
       const THREESRC='./assets/js/three.min.js';
       const THREESRC2='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
       const THREESRC3='https://unpkg.com/three@0.128.0/build/three.min.js';
       let tried=0;
       function tryThree(src){
         const s=document.createElement('script'); s.src=src;
-        s.onload=initThree;
-        s.onerror=()=>{ tried++; if(tried<3) tryThree(['',THREESRC2,THREESRC3][tried]); else showFallback(); };
+        s.onload=()=>{ setTimeout(initThree,100); }; // pequeno delay para garantir CSS aplicado
+        s.onerror=()=>{ tried++; if(tried<3) tryThree(['',THREESRC2,THREESRC3][tried]); else showFallback('Three.js falhou ao carregar'); };
         document.head.appendChild(s);
       }
       tryThree(THREESRC);
