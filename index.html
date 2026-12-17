@@ -100,7 +100,7 @@
   @media (prefers-reduced-motion:reduce){.pulse-dot{animation:none;opacity:0.8;}}
 
   .hero-3d{position:relative;display:flex;justify-content:center;align-items:center;height:520px;}
-  #hero-canvas{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#070714;box-shadow:var(--shadow-strong);}
+  #hero-canvas{position:relative;width:100%;height:100%;display:block;border-radius:24px;overflow:hidden;background:#070714;box-shadow:var(--shadow-strong);}
   .hero-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;color:var(--text-dim);font-family:var(--ff-mono);font-size:14px;}
   .hero-fallback div{width:140px;height:140px;border:2px dashed var(--border);border-radius:20px;background:radial-gradient(circle at 30% 30%,rgba(34,211,238,0.12),transparent 60%);animation:float 6s ease-in-out infinite;}
   @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
@@ -384,39 +384,49 @@
       let loaded=false;
       function initThree(){
         if(!canvas || typeof THREE==='undefined'){ showFallback(); return; }
-        scene=new THREE.Scene();
-        camera=new THREE.PerspectiveCamera(45,canvas.clientWidth/canvas.clientHeight||1,0.1,100);
-        camera.position.z=4.6;
-        renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
-        renderer.setSize(canvas.clientWidth,canvas.clientHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-        renderer.setClearColor(0x050510,0);
-        // luz
-        const al=new THREE.AmbientLight(0xffffff,0.5); scene.add(al);
-        const pl1=new THREE.PointLight(0x22d3ee,1.5,12); pl1.position.set(-3,2,4); scene.add(pl1);
-        const pl2=new THREE.PointLight(0x8b5cf6,1.2,12); pl2.position.set(3,-1,5); scene.add(pl2);
-        // objeto: "dispositivo" estilizado (tela + base) com geometria
-        const group=new THREE.Group();
-        const tela=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.0,0.12),new THREE.MeshStandardMaterial({color:0x0a0a17,metalness:0.6,roughness:0.25,emissive:0x050510,emissiveIntensity:0.4}));
-        const base=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.14,0.6),new THREE.MeshStandardMaterial({color:0x111122,metalness:0.8,roughness:0.2}));
-        base.position.y=-0.62;
-        const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.42,0.92),new THREE.MeshBasicMaterial({color:0x22d3ee,transparent:true,opacity:0.35}));
-        screen.position.z=0.07;
-        group.add(tela);group.add(base);group.add(screen);
-        // anel decorativo rotativo
-        const ring=new THREE.Mesh(new THREE.TorusGeometry(0.78,0.02,16,100),new THREE.MeshStandardMaterial({color:0x8b5cf6,emissive:0x8b5cf6,emissiveIntensity:0.6}));
-        ring.rotation.x=Math.PI/2;
-        group.add(ring);
-        scene.add(group);
-        obj=group;
-        // partículas
-        const pts=700; const geo=new THREE.BufferGeometry(); const pos=new Float32Array(pts*3);
-        for(let i=0;i<pts*3;i+=3){pos[i]=(Math.random()-0.5)*14;pos[i+1]=(Math.random()-0.5)*10;pos[i+2]=(Math.random()-0.5)*14;}
-        geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-        const mat=new THREE.PointsMaterial({color:0x22d3ee,size:0.04,transparent:true,opacity:0.55,sizeAttenuation:true});
-        particles=new THREE.Points(geo,mat); scene.add(particles);
-        loaded=true;
-        animate();
+        // verifica suporte a WebGL antes de tentar criar o renderer
+        try{
+          const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+          if(!gl){ showFallback(); return; }
+        }catch(e){ showFallback(); return; }
+        try{
+          scene=new THREE.Scene();
+          camera=new THREE.PerspectiveCamera(45,canvas.clientWidth/canvas.clientHeight||1,0.1,100);
+          camera.position.z=4.6;
+          renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+          renderer.setSize(canvas.clientWidth,canvas.clientHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+          renderer.setClearColor(0x050510,0);
+          // luz
+          const al=new THREE.AmbientLight(0xffffff,0.5); scene.add(al);
+          const pl1=new THREE.PointLight(0x22d3ee,1.5,12); pl1.position.set(-3,2,4); scene.add(pl1);
+          const pl2=new THREE.PointLight(0x8b5cf6,1.2,12); pl2.position.set(3,-1,5); scene.add(pl2);
+          // objeto: "dispositivo" estilizado (tela + base) com geometria
+          const group=new THREE.Group();
+          const tela=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.0,0.12),new THREE.MeshStandardMaterial({color:0x0a0a17,metalness:0.6,roughness:0.25,emissive:0x050510,emissiveIntensity:0.4}));
+          const base=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.14,0.6),new THREE.MeshStandardMaterial({color:0x111122,metalness:0.8,roughness:0.2}));
+          base.position.y=-0.62;
+          const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.42,0.92),new THREE.MeshBasicMaterial({color:0x22d3ee,transparent:true,opacity:0.35}));
+          screen.position.z=0.07;
+          group.add(tela);group.add(base);group.add(screen);
+          // anel decorativo rotativo
+          const ring=new THREE.Mesh(new THREE.TorusGeometry(0.78,0.02,16,100),new THREE.MeshStandardMaterial({color:0x8b5cf6,emissive:0x8b5cf6,emissiveIntensity:0.6}));
+          ring.rotation.x=Math.PI/2;
+          group.add(ring);
+          scene.add(group);
+          obj=group;
+          // partículas
+          const pts=700; const geo=new THREE.BufferGeometry(); const pos=new Float32Array(pts*3);
+          for(let i=0;i<pts*3;i+=3){pos[i]=(Math.random()-0.5)*14;pos[i+1]=(Math.random()-0.5)*10;pos[i+2]=(Math.random()-0.5)*14;}
+          geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+          const mat=new THREE.PointsMaterial({color:0x22d3ee,size:0.04,transparent:true,opacity:0.55,sizeAttenuation:true});
+          particles=new THREE.Points(geo,mat); scene.add(particles);
+          loaded=true;
+          animate();
+        }catch(e){
+          console.error('Three.js init error:',e);
+          showFallback();
+        }
       }
       function showFallback(){ if(fallback) fallback.style.display='flex'; }
       function animate(){
