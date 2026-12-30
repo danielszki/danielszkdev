@@ -218,6 +218,17 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
     var m=new THREE.Mesh(geo,ghost(color,opacity));
     m.position.set(x,y,z); m.scale.set(sx||1,sy||1,sz||1); parent.add(m); return m;
   }
+  function line(parent,points,color,opacity){
+    var geo=new THREE.BufferGeometry().setFromPoints(points);
+    var l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:color,transparent:true,opacity:opacity,
+      blending:THREE.AdditiveBlending,depthWrite:false}));
+    parent.add(l); return l;
+  }
+  function arcPoints(cx,cy,cz,rx,ry,start,end){
+    var pts=[]; for(var i=0;i<=44;i++){var t=start+(end-start)*i/44;
+      pts.push(new THREE.Vector3(cx+Math.cos(t)*rx,cy+Math.sin(t)*ry,cz));}
+    return pts;
+  }
   var centerX = window.innerWidth < 720 ? 1.05 : 3.3;
   var planet = new THREE.Group(); planet.position.x = centerX; planet.rotation.x = .42; scene.add(planet);
   part(planet,new THREE.TorusGeometry(2.3,.86,14,72),0x7c5cff,.05,0,0,-.08);
@@ -240,24 +251,25 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
   // olhos grandes e juntos, palpebras caidas e olhar para cima, sem branco preenchido
   [-.25,.25].forEach(function(x){
     part(head,new THREE.SphereGeometry(.27,22,16),0x53d9ff,.22,x,.34,.76,.82,1.18,.62);
-    var lid=part(head,new THREE.TorusGeometry(.24,.014,6,28,Math.PI),0xffd84d,.5,x,.47,.94,.9,.62,1);
-    lid.rotation.z=.08;
-    part(head,new THREE.SphereGeometry(.055,12,9),0x53d9ff,.78,x-.07,.46,.98,.8,1.15,.5);
+    line(head,arcPoints(x,.47,.94,.22,.15,0,Math.PI),0xffd84d,.55);
+    part(head,new THREE.SphereGeometry(.055,12,9),0x53d9ff,.62,x-.07,.46,.98,.8,1.15,.5);
   });
   // nariz comprido e ponta arredondada
-  var nose=part(head,new THREE.SphereGeometry(.17,18,13),0xffd84d,.27,0,.02,1,.62,1.55,.62);
+  var nose=part(head,new THREE.SphereGeometry(.17,18,13),0xffd84d,.21,0,.02,1,.62,1.55,.62);
   nose.rotation.x=.14;
-  part(head,new THREE.SphereGeometry(.13,16,12),0xffd84d,.27,0,-.2,1.08,1,.75,.75);
+  part(head,new THREE.SphereGeometry(.13,16,12),0xffd84d,.21,0,-.2,1.08,1,.75,.75);
   // boca aberta, lingua e baba luminosa
-  part(head,new THREE.SphereGeometry(.24,20,14),0xff7aa8,.16,.02,-.6,.98,1.15,.62,.35);
-  part(head,new THREE.TorusGeometry(.31,.019,7,34),0xff9e57,.52,.02,-.58,1.03,1.15,.72,1);
-  part(head,new THREE.SphereGeometry(.17,18,12),0xff5f9e,.3,.04,-.72,1.08,1.15,.42,.5);
-  var droolStrand=part(head,new THREE.CylinderGeometry(.016,.03,.42,7,4,true),0x53d9ff,.58,.28,-.94,1.05);
-  var drool=part(head,new THREE.SphereGeometry(.085,14,11),0x53d9ff,.68,.28,-1.2,1.05,.65,1.55,.65);
+  part(head,new THREE.SphereGeometry(.24,20,14),0xff7aa8,.07,.02,-.6,.98,1.15,.62,.35);
+  line(head,arcPoints(.02,-.58,1.04,.36,.23,0,Math.PI*2),0xff9e57,.58);
+  part(head,new THREE.SphereGeometry(.17,18,12),0xff5f9e,.2,.04,-.72,1.08,1.15,.42,.5);
+  var droolStrand=line(head,[new THREE.Vector3(0,.18,0),new THREE.Vector3(.012,-.05,0),new THREE.Vector3(0,-.2,0)],0x53d9ff,.62);
+  droolStrand.position.set(.28,-.92,1.05);
+  var drool=line(head,arcPoints(0,0,0,.055,.125,0,Math.PI*2),0x53d9ff,.72);
+  drool.position.set(.28,-1.2,1.05);
   // dois fios no topo, orelha e o zig-zag lateral caracteristico
   [[-.18,.45],[.16,-.35]].forEach(function(h){
-    var hair=part(head,new THREE.TorusGeometry(.34,.014,6,26,Math.PI*.85),0xffd84d,.55,h[0],1.08,.05);
-    hair.rotation.z=h[1];
+    var hair=line(head,arcPoints(0,0,0,.32,.27,Math.PI*.12,Math.PI*.96),0xffd84d,.62);
+    hair.position.set(h[0],1.08,.05); hair.rotation.z=h[1];
   });
   part(head,new THREE.SphereGeometry(.22,16,12),0xffdf6b,.26,.76,-.08,.18,.38,.72,.55);
   var sideHairCurve=new THREE.CatmullRomCurve3([
@@ -265,10 +277,11 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
     new THREE.Vector3(.72,-.02,.38),new THREE.Vector3(.88,-.18,.36),
     new THREE.Vector3(.73,-.34,.34)
   ]);
-  part(head,new THREE.TubeGeometry(sideHairCurve,36,.018,6,false),0xffd84d,.46,0,0,0);
+  line(head,sideHairCurve.getPoints(44),0xffd84d,.55);
   // aura da alma: esfera e anel quase invisiveis ao redor da cabeca
   var halo=part(scene,new THREE.SphereGeometry(1.52,26,18),0x7c5cff,.05,centerX,0,-.15);
-  var haloRing=part(scene,new THREE.TorusGeometry(1.44,.015,6,90),0x4dd8ff,.18,centerX,0,.05);
+  var haloRing=line(scene,arcPoints(0,0,0,1.44,1.44,0,Math.PI*2),0x4dd8ff,.34);
+  haloRing.position.set(centerX,0,.05);
   haloRing.rotation.set(1.15,0,-.25);
   scene.add(new THREE.AmbientLight(0xffffff,.75));
   var key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(5,6,8); scene.add(key);
@@ -286,7 +299,7 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
     planet.rotation.z=t*.5; planet.position.y=Math.sin(t*1.4)*.16;
     head.rotation.y=Math.sin(t*.8)*.18; head.rotation.z=Math.sin(t*1.1)*.05;
     head.position.y=Math.sin(t*1.4)*.16;
-    drool.scale.y=1.35+Math.sin(t*3.2)*.5; drool.position.y=-1.17-Math.abs(Math.sin(t*3.2))*.13;
+    drool.scale.y=.88+Math.sin(t*3.2)*.3; drool.position.y=-1.17-Math.abs(Math.sin(t*3.2))*.13;
     droolStrand.scale.y=.85+Math.abs(Math.sin(t*3.2))*.45;
     halo.rotation.y=-t*.3; halo.rotation.x=t*.18; halo.position.y=head.position.y;
     haloRing.rotation.z=-.25+t*.22; haloRing.position.y=head.position.y;
