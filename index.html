@@ -18,25 +18,25 @@
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"danielszk desenvolvedor","url":"https://danielszk.vercel.app/","description":"Sites, CRM de WhatsApp e automação para pequenos negócios.","areaServed":"BR","sameAs":["https://github.com/danielszki"]}
 </script>
 <style>
-:root{--bg:#0a0f0d;--bg2:#0e1512;--card:#121b16;--line:#223128;--text:#eef5f0;--muted:#a7b8ad;--accent:#25d366;--accent2:#b6f09c;--radius:18px}
+:root{--bg:#070812;--bg2:#0b0b1c;--card:#101022;--line:#26264a;--text:#f2f1ff;--muted:#a9a8c8;--accent:#7c5cff;--accent2:#4dd8ff;--radius:18px}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:50;background:rgba(10,15,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(7,8,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{font-family:Archivo,sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
 .logo span{color:var(--accent)}
 .nav nav{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
 .nav nav a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#06280f;font-weight:700;padding:12px 22px;border-radius:999px;font-size:.95rem;transition:transform .15s ease,background .15s ease}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#ffffff;font-weight:700;padding:12px 22px;border-radius:999px;font-size:.95rem;transition:transform .15s ease,background .15s ease}
 .btn:hover{background:var(--accent2);transform:translateY(-1px)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent2)}
 .btn.small{padding:9px 18px;font-size:.88rem}
-.hero{position:relative;overflow:hidden;padding:84px 0 72px;background:radial-gradient(900px 480px at 85% -10%,rgba(37,211,102,.16),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero{position:relative;overflow:hidden;padding:84px 0 72px;background:radial-gradient(900px 480px at 85% -10%,rgba(124,92,255,.22),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
 .eyebrow{font-family:"JetBrains Mono",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
 h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;letter-spacing:-.03em;margin:16px 0 18px;max-width:15ch}
 h1 em{font-style:italic;color:var(--accent)}
@@ -73,23 +73,36 @@ h2{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(1.7rem,4vw,2.5
 .faq summary::after{content:"+";float:right;color:var(--accent);font-weight:700}
 .faq details[open] summary::after{content:"–"}
 .faq p{color:var(--muted);margin-top:10px;font-size:.96rem}
-.cta-final{background:radial-gradient(700px 380px at 50% 0%,rgba(37,211,102,.18),transparent 65%),var(--bg2);border-top:1px solid var(--line);text-align:center}
+.cta-final{background:radial-gradient(700px 380px at 50% 0%,rgba(77,216,255,.16),transparent 65%),var(--bg2);border-top:1px solid var(--line);text-align:center}
 .cta-final h2{max-width:22ch;margin-left:auto;margin-right:auto}
 .cta-final p{color:var(--muted);max-width:52ch;margin:0 auto 28px}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.9rem}
 .foot{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;align-items:center}
 .float-wa{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 @media(max-width:860px){.grid.c3,.grid.c2{grid-template-columns:1fr}.nav nav{display:none}section{padding:56px 0}.hero{padding:56px 0 48px}}
+
+.hero canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.card{transition:transform .25s ease,border-color .25s ease;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:var(--accent)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;background:var(--bg2)}
+.marquee div{display:flex;gap:44px;white-space:nowrap;font-family:Archivo,sans-serif;font-weight:700;color:var(--muted);animation:slide 26s linear infinite;width:max-content}
+.marquee b{color:var(--accent2)}
+@keyframes slide{to{transform:translateX(-50%)}}
+h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="logo" href="#">danielszk<span>.</span>dev</a>
+<a class="logo" href="#">daniel szk <span>desenvolvedor</span></a>
 <nav><a href="#obras">Obras</a><a href="#pacotes">Pacotes</a><a href="#processo">Processo</a><a href="#faq">FAQ</a></nav>
 <a class="btn small" href="https://wa.me/5511992710270?text=Oi%2C%20quero%20um%20site%20pro%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">WhatsApp</a>
 </div></header>
 <main>
-<div class="hero"><div class="wrap">
+<div class="hero"><canvas id="bg3d" aria-hidden="true"></canvas><div class="wrap">
 <p class="eyebrow">Sites · CRM de WhatsApp · Automação</p>
 <h1>Seu negócio no ar, <em>vendendo</em> pelo WhatsApp.</h1>
 <p class="lead">Crio sites profissionais e sistemas de atendimento para pequenos negócios. Você vê o protótipo no seu celular e aprova antes de ir ao ar — sem mistério, sem taxa escondida e com suporte depois da entrega.</p>
@@ -100,6 +113,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 <div class="trust"><span><b>Protótipo antes</b> de fechar</span><span><b>Preço fixo</b> combinado antes</span><span><b>1 projeto por vez</b>, atenção total</span><span><b>Suporte</b> depois da entrega</span></div>
 </div></div>
 
+<div class="marquee" aria-hidden="true"><div><span>Sites <b>✦</b></span><span>CRM de WhatsApp <b>✦</b></span><span>Automação <b>✦</b></span><span>Google local <b>✦</b></span><span>Protótipo antes de fechar <b>✦</b></span><span>Sites <b>✦</b></span><span>CRM de WhatsApp <b>✦</b></span><span>Automação <b>✦</b></span><span>Google local <b>✦</b></span><span>Protótipo antes de fechar <b>✦</b></span></div></div>
 <section id="obras"><div class="wrap">
 <div class="sec-head"><p class="eyebrow">Obras</p><h2>O que já entreguei</h2>
 <p>Projetos reais, no ar, resolvendo problema de verdade. Nada de cliente inventado nem número forçado.</p></div>
@@ -109,9 +123,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 <p>Site do serviço com perfil de empresa no Google e SEO local trabalhado. O negócio recebe cliente pelo Google e fecha pelo WhatsApp, crescendo de forma orgânica.</p>
 <p class="result">Presença local completa: site, Google e WhatsApp trabalhando juntos.</p></div></article>
 <article class="card"><img class="shot" src="public/img/homemdiarista-desktop.png" alt="Site Homem Diarista" loading="lazy"><div class="body"><span class="tag">Site institucional</span>
-<h3>Homem Diarista</h3>
+<h3><a href="https://homemdiarista.com.br" target="_blank" rel="noopener">Homem Diarista ↗</a></h3>
 <p>Site de serviços domésticos feito para transformar visita em pedido de orçamento, com leitura rápida no celular e chamada direta para contato.</p>
-<p class="result">Página leve, direta e pensada para converter.</p></div></article>
+<p class="result">No ar em homemdiarista.com.br e em evolução contínua.</p></div></article>
 <article class="card"><img class="shot" src="public/img/auladaora-desktop.png" alt="Projeto Aula Daora" loading="lazy"><div class="body"><span class="tag">Página de projeto</span>
 <h3>Aula Daora</h3>
 <p>Página de apresentação de projeto educacional, com identidade própria e conteúdo organizado para quem chega pelo celular.</p>
@@ -165,10 +179,56 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 </div></section>
 </main>
 <footer><div class="wrap foot">
-<span class="logo">danielszk<span>.</span>dev</span>
+<span class="logo">daniel szk <span>desenvolvedor</span></span>
 <span>Next.js · Astro · React · Supabase · Python · Node.js · Vercel</span>
 <a href="https://github.com/danielszki" target="_blank" rel="noopener">github.com/danielszki</a>
 </div></footer>
 <a class="btn float-wa" href="https://wa.me/5511992710270?text=Oi%2C%20quero%20um%20or%C3%A7amento" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">WhatsApp</a>
+<script src="assets/js/three.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal on scroll
+  var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('section .card, .sec-head, details').forEach(function(el){el.classList.add('reveal');io.observe(el);});
+  // 3D tilt nos cards
+  if(!reduce && window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.card').forEach(function(card){
+      card.addEventListener('mousemove',function(ev){
+        var r=card.getBoundingClientRect();
+        var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+        card.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-3px)';
+      });
+      card.addEventListener('mouseleave',function(){card.style.transform='';});
+    });
+  }
+  // fundo 3D do hero
+  var canvas=document.getElementById('bg3d');
+  if(reduce || !window.THREE || !canvas) return;
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(55,1,.1,100); camera.position.z=9;
+  var knot=new THREE.Mesh(new THREE.TorusKnotGeometry(2.1,.55,140,18),
+    new THREE.MeshBasicMaterial({color:0x7c5cff,wireframe:true,transparent:true,opacity:.34}));
+  knot.position.x=3.4; scene.add(knot);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(3.4,.02,8,120),
+    new THREE.MeshBasicMaterial({color:0x4dd8ff,transparent:true,opacity:.5}));
+  ring.position.x=3.4; ring.rotation.x=1.1; scene.add(ring);
+  var pts=[]; for(var i=0;i<420;i++){pts.push((Math.random()-.5)*22,(Math.random()-.5)*12,(Math.random()-.5)*8);}
+  var pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+  var stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0x9d8cff,size:.045,transparent:true,opacity:.8}));
+  scene.add(stars);
+  var mx=0,my=0;
+  window.addEventListener('mousemove',function(e){mx=e.clientX/window.innerWidth-.5;my=e.clientY/window.innerHeight-.5;});
+  function resize(){var w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio,2));camera.aspect=w/h;camera.updateProjectionMatrix();}
+  resize(); window.addEventListener('resize',resize);
+  var t=0;
+  (function loop(){requestAnimationFrame(loop);t+=.005;
+    knot.rotation.x=t*.7;knot.rotation.y=t;
+    ring.rotation.z=t*.5; stars.rotation.y=t*.12;
+    camera.position.x=mx*1.4;camera.position.y=-my*1.0;camera.lookAt(1.2,0,0);
+    renderer.render(scene,camera);})();
+})();
+</script>
 </body>
 </html>
