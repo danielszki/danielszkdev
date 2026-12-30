@@ -81,6 +81,14 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 .float-wa{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 @media(max-width:860px){.grid.c3,.grid.c2{grid-template-columns:1fr}.nav nav{display:none}section{padding:56px 0}.hero{padding:56px 0 48px}}
 
+.mock{margin:0;height:190px;background:linear-gradient(140deg,#17102e,#0b0716);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.mock .phone{width:150px;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 12px 14px;background:rgba(255,255,255,.04);box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(-3deg)}
+.mock .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.14);margin-bottom:10px}
+.mock .t{font-weight:800;font-size:15px;line-height:1.2}
+.mock .stars{color:#ffd166;font-size:12px;letter-spacing:2px;margin:6px 0}
+.mock .l{height:6px;border-radius:99px;background:rgba(255,255,255,.16);margin:6px 0}
+.mock .l.short{width:62%}
+.mock .wa{margin-top:10px;background:#22c55e;color:#04150a;font-weight:800;font-size:12px;text-align:center;border-radius:99px;padding:7px 0}
 .hero canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;opacity:.65;pointer-events:none}
 .hero .wrap{position:relative;z-index:2}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
@@ -97,7 +105,7 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="logo" href="#">daniel szk <span>desenvolvedor</span></a>
+<a class="logo" href="#">danielszk <span>desenvolvedor</span></a>
 <nav><a href="#obras">Obras</a><a href="#pacotes">Pacotes</a><a href="#processo">Processo</a><a href="#faq">FAQ</a></nav>
 <a class="btn small" href="https://wa.me/5511992710270?text=Oi%2C%20quero%20um%20site%20pro%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">WhatsApp</a>
 </div></header>
@@ -118,14 +126,14 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
 <div class="sec-head"><p class="eyebrow">Obras</p><h2>O que já entreguei</h2>
 <p>Projetos reais, no ar, resolvendo problema de verdade. Nada de cliente inventado nem número forçado.</p></div>
 <div class="grid c2">
-<article class="card"><div class="body"><span class="tag">Site + Google + SEO</span>
+<article class="card"><img class="shot" src="public/img/homemdiarista-desktop.png" alt="Site Homem Diarista" loading="lazy"><div class="body"><span class="tag">Projeto em destaque</span>
+<h3><a href="https://homemdiarista.com.br" target="_blank" rel="noopener">Homem Diarista ↗</a></h3>
+<p>Site do Tiago Haka, o Homem Diarista — referência nacional quando o assunto é limpeza, com passagens pelo Fantástico, Ana Maria Braga e mais de 37 veículos de mídia. Presença digital feita para transformar essa audiência em pedido de orçamento.</p>
+<p class="result">No ar em homemdiarista.com.br e em evolução contínua.</p></div></article>
+<article class="card"><div class="mock" aria-hidden="true"><div class="phone"><div class="bar"></div><div class="t">Arruma Fone</div><div class="stars">★★★★★</div><div class="l"></div><div class="l short"></div><div class="wa">Chamar no WhatsApp</div></div></div><div class="body"><span class="tag">Site + Google + SEO</span>
 <h3>Arruma Fone — conserto de celular</h3>
 <p>Site do serviço com perfil de empresa no Google e SEO local trabalhado. O negócio recebe cliente pelo Google e fecha pelo WhatsApp, crescendo de forma orgânica.</p>
 <p class="result">Presença local completa: site, Google e WhatsApp trabalhando juntos.</p></div></article>
-<article class="card"><img class="shot" src="public/img/homemdiarista-desktop.png" alt="Site Homem Diarista" loading="lazy"><div class="body"><span class="tag">Site institucional</span>
-<h3><a href="https://homemdiarista.com.br" target="_blank" rel="noopener">Homem Diarista ↗</a></h3>
-<p>Site de serviços domésticos feito para transformar visita em pedido de orçamento, com leitura rápida no celular e chamada direta para contato.</p>
-<p class="result">No ar em homemdiarista.com.br e em evolução contínua.</p></div></article>
 <article class="card"><img class="shot" src="public/img/auladaora-desktop.png" alt="Projeto Aula Daora" loading="lazy"><div class="body"><span class="tag">Página de projeto</span>
 <h3>Aula Daora</h3>
 <p>Página de apresentação de projeto educacional, com identidade própria e conteúdo organizado para quem chega pelo celular.</p>
@@ -179,7 +187,7 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
 </div></section>
 </main>
 <footer><div class="wrap foot">
-<span class="logo">daniel szk <span>desenvolvedor</span></span>
+<span class="logo">danielszk <span>desenvolvedor</span></span>
 <span>Next.js · Astro · React · Supabase · Python · Node.js · Vercel</span>
 <a href="https://github.com/danielszki" target="_blank" rel="noopener">github.com/danielszki</a>
 </div></footer>
