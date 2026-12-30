@@ -3,585 +3,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>danielszk desenvolvedor — sites e sistemas para o seu negócio</title>
-<meta name="description" content="Daniel cria sites e sistemas para pequenos negócios e famílias. Do primeiro contato ao site no ar, ele te acompanha. Primeira conversa grátis pelo WhatsApp.">
-<meta name="theme-color" content="#050510">
+<title>danielszk desenvolvedor — sites, CRM e automação para o seu negócio</title>
+<meta name="description" content="Crio sites profissionais, CRM de WhatsApp e automações para pequenos negócios. Protótipo no seu celular antes de fechar, preço fixo combinado antes e suporte depois da entrega.">
+<link rel="canonical" href="https://danielszk.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="danielszk desenvolvedor — sites e sistemas para o seu negócio">
+<meta property="og:description" content="Site profissional, CRM de WhatsApp e automação para pequenos negócios. Você aprova o protótipo no celular antes de colocar no ar.">
+<meta property="og:url" content="https://danielszk.vercel.app/">
+<meta property="og:image" content="https://danielszk.vercel.app/public/img/software-developer-desk-laptop-night-war-01-1600.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"danielszk desenvolvedor","url":"https://danielszk.vercel.app/","description":"Sites, CRM de WhatsApp e automação para pequenos negócios.","areaServed":"BR","sameAs":["https://github.com/danielszki"]}
+</script>
 <style>
-  /* ============ Tokens ============ */
-  :root{
-    --bg:#050510;
-    --bg-panel:#0a0a17;
-    --border:#24243d;
-    --text:#eef0f7;
-    --text-dim:#8b8ca3;
-    --accent:#22d3ee;
-    --accent-soft:rgba(34,211,238,0.16);
-    --accent-glow:rgba(34,211,238,0.45);
-    --purple:#8b5cf6;
-    --purple-glow:rgba(139,92,246,0.35);
-    --amber:#fbbf24;
-    --amber-glow:rgba(251,191,36,0.35);
-    --radius:16px;
-    --radius-sm:10px;
-    --shadow:0 20px 40px -10px rgba(0,0,0,0.55);
-    --shadow-strong:0 40px 80px -20px rgba(0,0,0,0.7);
-    --fs-h1:clamp(48px,9vw,96px);
-    --fs-h2:clamp(30px,5vw,56px);
-    --fs-h3:clamp(20px,3vw,28px);
-    --fs-body:clamp(15px,1.1vw,18px);
-    --fs-xs:13px;
-    --ff-title:'Archivo',sans-serif;
-    --ff-body:'Inter',sans-serif;
-    --ff-mono:'JetBrains Mono',monospace;
-    --transition:400ms cubic-bezier(0.2,0,0.2,1);
-    --ease-out:cubic-bezier(0.2,0,0,1);
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;}
-  body{background:var(--bg);font-family:var(--ff-body);font-size:var(--fs-body);line-height:1.6;overflow-x:hidden;}
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-  .container{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;}
-  h1,h2,h3{font-family:var(--ff-title);font-weight:800;letter-spacing:-0.02em;line-height:1.05;}
-  .mono{font-family:var(--ff-mono);}
-  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0;}
-  /* reduced motion global backstop */
-  @media (prefers-reduced-motion:reduce){
-    *, *::before, *::after{
-      animation-duration:0.01ms !important;animation-iteration-count:1 !important;
-      transition-duration:0.01ms !important;scroll-behavior:auto !important;
-    }
-    .reveal{opacity:1 !important;transform:none !important;}
-  }
-
-  /* ============ Fundo malha gradiente animada ============ */
-  .mesh{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(600px 600px at 15% 10%,#100b2b 0%,transparent 55%),radial-gradient(700px 700px at 85% 85%,#170a2b 0%,transparent 55%);}
-  .mesh::before,.mesh::after{content:"";position:absolute;width:70vw;height:70vw;background:conic-gradient(from 0deg,var(--accent-soft),transparent,var(--purple-glow),transparent);border-radius:50%;filter:blur(64px);opacity:0.9;animation:drift 14s ease-in-out infinite alternate;}
-  .mesh::before{top:-25%;left:-20%;animation-delay:-2s;}
-  .mesh::after{bottom:-20%;right:-15%;animation-delay:-5s;}
-  @keyframes drift{0%{transform:translate(0,0) scale(1);}100%{transform:translate(40px,-60px) scale(1.15);}}
-
-  /* ============ Cabeçalho ============ */
-  header{position:fixed;inset:0 0 auto 0;z-index:100;padding:24px 0;display:flex;justify-content:space-between;align-items:center;}
-  header.blur{backdrop-filter:blur(18px);background:rgba(5,5,16,0.55);border-bottom:1px solid var(--border);}
-  .logo{font-family:var(--ff-mono);font-weight:700;font-size:clamp(14px,1.2vw,18px);letter-spacing:-0.03em;background:linear-gradient(90deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:8px;}
-  .logo::after{content:".";color:var(--amber);}
-  .nav{display:none;gap:34px;font-family:var(--ff-mono);font-size:var(--fs-xs);}
-  .nav a{color:var(--text-dim);transition:color var(--transition);}
-  .nav a:hover{color:var(--accent);}
-  .btn-wa{font-family:var(--ff-mono);font-weight:700;font-size:13px;padding:10px 18px;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:999px;cursor:pointer;transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition);}
-  .btn-wa:hover{transform:scale(1.02);box-shadow:0 0 24px var(--accent-glow);border-color:var(--accent);}
-  .btn-wa:active{transform:scale(0.96);}
-  .btn-wa:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
-  .menu-btn{display:none;background:none;border:none;color:var(--text);font-size:20px;cursor:pointer;}
-
-  /* ============ Hero ============ */
-  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 80px;position:relative;overflow:hidden;}
-  .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:64px;align-items:center;position:relative;}
-  .hero h1{font-size:var(--fs-h1);color:var(--text);}
-  .h1-wrap{position:relative;display:inline-block;}
-  .grad-text{background:linear-gradient(135deg,#fff 0%,var(--accent) 45%,var(--purple) 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;animation:gradmove 6s ease infinite;}
-  @keyframes gradmove{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
-  .hero p{color:var(--text-dim);max-width:460px;margin-top:22px;font-size:clamp(15px,1.3vw,19px);}
-  .hero-actions{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;}
-  .btn{font-family:var(--ff-mono);font-weight:700;font-size:15px;padding:14px 26px;border-radius:12px;border:none;cursor:pointer;transition:transform var(--transition),box-shadow var(--transition),background var(--transition);display:inline-flex;align-items:center;gap:8px;}
-  .btn-primary{background:var(--accent);color:#001014;box-shadow:0 0 0 rgba(34,211,238,0);}
-  .btn-primary:hover{transform:scale(1.02);box-shadow:0 0 30px var(--accent-glow);}
-  .btn-primary:active{transform:scale(0.96);}
-  .btn-primary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
-  .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text);}
-  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:scale(1.02);}
-  .btn-ghost:active{transform:scale(0.96);}
-  .pulse-dot{display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 2.5s ease-in-out infinite;}
-  @keyframes pulse{0%,100%{opacity:0.6;transform:scale(1);}50%{opacity:1;transform:scale(1.7);}}
-  @media (prefers-reduced-motion:reduce){.pulse-dot{animation:none;opacity:0.8;}}
-
-  .hero-3d{position:relative;display:flex;justify-content:center;align-items:center;height:520px;}
-  #hero-canvas{position:relative;width:100%;height:100%;display:block;border-radius:24px;overflow:hidden;background:#070714;box-shadow:var(--shadow-strong);}
-  .hero-fallback{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;gap:20px;color:var(--text-dim);font-family:var(--ff-mono);font-size:14px;}
-  .hero-fallback .fb-3d{position:relative;width:220px;height:260px;perspective:1000px;transform-style:preserve-3d;}
-  .hero-fallback .fb-dev{position:absolute;inset:0;width:100%;height:100%;transform-style:preserve-3d;transition:transform 150ms ease;}
-  .hero-fallback .fb-screen{position:absolute;inset:12px;background:#1a1a2e;border:2px solid #22d3ee;border-radius:14px;box-shadow:0 0 30px rgba(34,211,238,0.35);transform:translateZ(12px);}
-  .hero-fallback .fb-base{position:absolute;bottom:-14px;left:30%;right:30%;height:20px;background:#334155;border-radius:10px;transform:translateZ(-8px);box-shadow:0 12px 24px rgba(0,0,0,0.4);}
-  .hero-fallback .fb-ring{position:absolute;inset:-28px;border:2px solid #8b5cf6;border-radius:50%;transform:translateZ(-40px) rotateX(60deg);opacity:0.5;}
-  .hero-fallback .fb-texto{margin-top:10px;color:var(--accent);font-weight:700;letter-spacing:0.1em;}
-  .hero-fallback div.fb-pixel{width:140px;height:140px;border:2px dashed var(--border);border-radius:20px;background:radial-gradient(circle at 30% 30%,rgba(34,211,238,0.12),transparent 60%);animation:float 6s ease-in-out infinite;}
-  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
-
-  /* ============ Seções ============ */
-  section{padding:110px 0;position:relative;}
-  .section-head{margin-bottom:64px;max-width:720px;}
-  .kicker{font-family:var(--ff-mono);font-size:var(--fs-xs);font-weight:700;letter-spacing:0.16em;color:var(--accent);text-transform:uppercase;margin-bottom:14px;display:block;}
-  h2{font-size:var(--fs-h2);color:var(--text);}
-  h2 .accent{color:var(--accent);}
-  .section-head p{color:var(--text-dim);margin-top:14px;max-width:620px;}
-  .reveal{opacity:0;transform:translateY(30px);transition:opacity 700ms ease,transform 700ms ease;}
-  .reveal.visible{opacity:1;transform:translateY(0);}
-
-  /* ============ Prova / obras ============ */
-  .grid-obras{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;}
-  .card{position:relative;background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition);cursor:default;display:flex;flex-direction:column;height:100%;}
-  .card:hover{transform:rotateX(4deg) rotateY(-3deg) scale(1.02);border-color:var(--accent);box-shadow:0 30px 60px -15px rgba(34,211,238,0.25),var(--shadow);}
-  .card:focus-within{outline:3px solid var(--accent);outline-offset:4px;}
-  .card-vis{position:relative;height:220px;overflow:hidden;background:#080812;}
-  .card-vis img{width:100%;height:100%;object-fit:cover;opacity:0.92;transition:transform 700ms ease;}
-  .card:hover .card-vis img{transform:scale(1.05);}
-  .card-mock{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--text-dim);font-family:var(--ff-mono);font-size:12px;z-index:2;}
-  .card-body{padding:24px;display:flex;flex-direction:column;flex:1;}
-  .card h3{font-size:clamp(18px,1.6vw,22px);margin-bottom:8px;}
-  .card .stack{font-family:var(--ff-mono);font-size:12px;color:var(--accent);margin-bottom:10px;display:block;}
-  .card p{color:var(--text-dim);font-size:14px;flex:1;}
-  .card .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--ff-mono);font-size:11px;padding:4px 10px;border:1px solid rgba(255,255,255,0.08);border-radius:6px;color:var(--text-dim);margin-top:14px;align-self:flex-start;}
-  .card .chip.sel{color:var(--accent);border-color:rgba(34,211,238,0.35);background:rgba(34,211,238,0.08);}
-  .shadow-follow{position:absolute;inset:0;pointer-events:none;transition:transform 120ms ease;z-index:0;}
-  .obras-note{grid-column:1/-1;color:var(--text-dim);font-size:14px;text-align:center;margin-top:10px;font-family:var(--ff-mono);}
-
-  /* ============ Processo ============ */
-  .processo{background:var(--bg-panel);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
-  .step{padding:34px 26px;border:1px solid var(--border);border-radius:var(--radius);position:relative;overflow:hidden;transition:transform var(--transition),border-color var(--transition);}
-  .step:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 25px 50px -12px rgba(139,92,246,0.2);}
-  .step-num{font-family:var(--ff-mono);font-weight:700;font-size:clamp(40px,8vw,110px);color:rgba(255,255,255,0.07);line-height:1;position:absolute;top:-24px;right:16px;transition:transform var(--transition);}
-  .step:hover .step-num{transform:scale(1.08);color:rgba(34,211,238,0.12);}
-  .step h3{font-size:clamp(19px,2vw,24px);margin-bottom:10px;}
-  .step p{color:var(--text-dim);font-size:15px;}
-  .step .cta{margin-top:18px;font-family:var(--ff-mono);font-size:13px;color:var(--accent);font-weight:700;display:inline-flex;align-items:center;gap:6px;}
-  .step .cta:hover{transform:translateX(6px);}
-
-  /* ============ Números ============ */
-  .numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;text-align:center;}
-  .num{padding:30px;border:1px solid var(--border);border-radius:var(--radius);background:rgba(255,255,255,0.02);}
-  .num .val{font-family:var(--ff-title);font-weight:800;font-size:clamp(28px,6vw,64px);color:var(--accent);display:block;}
-  .num .label{font-family:var(--ff-mono);font-size:13px;color:var(--text-dim);margin-top:10px;line-height:1.4;}
-  .num .sub{font-size:12px;color:var(--text-dim);margin-top:4px;}
-
-  /* ============ FAQ ============ */
-  .faq{background:#070714;}
-  .faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;}
-  details{background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:background var(--transition),border-color var(--transition);}
-  details[open]{background:rgba(139,92,246,0.06);border-color:var(--accent);}
-  summary{font-family:var(--ff-title);font-size:16px;padding:20px 26px;cursor:pointer;list-style:none;color:var(--text);font-weight:600;display:flex;justify-content:space-between;align-items:center;}
-  summary::-webkit-details-marker{display:none;}
-  summary::after{content:"▾";font-family:var(--ff-mono);font-size:12px;color:var(--accent);transition:transform var(--transition);}
-  details[open] summary::after{transform:rotate(180deg);}
-  .faq-answer{padding:0 26px 22px;color:var(--text-dim);font-size:14.5px;line-height:1.7;}
-  details[open] .faq-answer{animation:fadein 350ms ease both;}
-  @keyframes fadein{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
-
-  /* ============ Chamada final ============ */
-  .final{background:linear-gradient(180deg,#0a0a17 0%,#070714 100%);border-top:1px solid var(--border);text-align:center;padding:120px 0;}
-  .final h2{font-size:var(--fs-h2);margin-bottom:16px;}
-  .final p{color:var(--text-dim);max-width:560px;margin:0 auto 34px;font-size:17px;}
-  .final-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-  .wa-big{background:linear-gradient(135deg,var(--accent),#06b6d4);color:#001014;font-family:var(--ff-mono);font-weight:800;font-size:17px;padding:18px 34px;border-radius:14px;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:transform var(--transition),box-shadow var(--transition),filter var(--transition);box-shadow:0 0 0 var(--accent-glow);}
-  .wa-big:hover{transform:scale(1.02);box-shadow:0 0 36px var(--accent-glow);filter:brightness(1.05);}
-  .wa-big:active{transform:scale(0.96);}
-  .wa-big:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
-
-  /* ============ Rodapé ============ */
-  footer{border-top:1px solid var(--border);padding:56px 0 40px;color:var(--text-dim);font-size:13px;font-family:var(--ff-mono);}
-  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:30px;}
-  .foot-brand{font-size:17px;font-weight:800;letter-spacing:-0.02em;color:var(--text);background:linear-gradient(90deg,var(--accent),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-  .foot-brand .mono{color:var(--accent);}
-  .foot-col h4{color:var(--text);margin-bottom:14px;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;}
-  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
-  .foot-col li a{color:var(--text-dim);transition:color var(--transition);}
-  .foot-col li a:hover{color:var(--accent);}
-  .foot-note{border-top:1px solid var(--border);padding-top:22px;font-size:11.5px;}
-  .placeholder-flag{color:var(--amber);font-weight:700;}
-
-  /* mobile */
-  @media (max-width:900px){
-    .hero-grid{grid-template-columns:1fr;gap:40px;}
-    .hero-3d{height:340px;}
-    .nav{display:none;}
-    .menu-btn{display:block;}
-    .steps{grid-template-columns:1fr;}
-    .numeros{grid-template-columns:repeat(2,1fr);}
-    .foot-grid{grid-template-columns:1fr;}
-    section{padding:76px 0;}
-  }
-  @media (max-width:480px){
-    header{padding:16px 0;}
-    .hero{padding:100px 0 50px;}
-    .hero-actions{flex-direction:column;align-items:flex-start;}
-    .numeros{grid-template-columns:1fr;}
-    .btn,.btn-wa{font-size:13px;padding:11px 18px;width:100%;justify-content:center;}
-    .wa-big{font-size:16px;padding:16px 26px;}
-  }
+:root{--bg:#0a0f0d;--bg2:#0e1512;--card:#121b16;--line:#223128;--text:#eef5f0;--muted:#a7b8ad;--accent:#25d366;--accent2:#b6f09c;--radius:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(10,15,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:Archivo,sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.nav nav{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
+.nav nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#06280f;font-weight:700;padding:12px 22px;border-radius:999px;font-size:.95rem;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent2)}
+.btn.small{padding:9px 18px;font-size:.88rem}
+.hero{position:relative;overflow:hidden;padding:84px 0 72px;background:radial-gradient(900px 480px at 85% -10%,rgba(37,211,102,.16),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;letter-spacing:-.03em;margin:16px 0 18px;max-width:15ch}
+h1 em{font-style:italic;color:var(--accent)}
+.lead{color:var(--muted);font-size:1.12rem;max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 34px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--muted);font-size:.92rem}
+.trust b{color:var(--text)}
+section{padding:76px 0}
+.sec-head{max-width:640px;margin-bottom:40px}
+h2{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.02em;line-height:1.12;margin:10px 0 12px}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;gap:20px}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card .body{padding:22px}
+.card h3{font-family:Archivo,sans-serif;font-size:1.15rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.card img.shot{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}
+.result{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.92rem;color:var(--accent2)}
+.pack{padding:28px;display:flex;flex-direction:column}
+.pack.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.pack ul{list-style:none;margin:18px 0 24px;display:grid;gap:10px;color:var(--muted);font-size:.95rem}
+.pack ul li::before{content:"✓";color:var(--accent);font-weight:700;margin-right:10px}
+.pack .btn{margin-top:auto;justify-content:center}
+.price-note{font-size:.88rem;color:var(--muted);margin-top:6px}
+.step{padding:28px}
+.step .num{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:.9rem}
+.step h3{margin:10px 0 8px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--accent);font-weight:700}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin-top:10px;font-size:.96rem}
+.cta-final{background:radial-gradient(700px 380px at 50% 0%,rgba(37,211,102,.18),transparent 65%),var(--bg2);border-top:1px solid var(--line);text-align:center}
+.cta-final h2{max-width:22ch;margin-left:auto;margin-right:auto}
+.cta-final p{color:var(--muted);max-width:52ch;margin:0 auto 28px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;align-items:center}
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media(max-width:860px){.grid.c3,.grid.c2{grid-template-columns:1fr}.nav nav{display:none}section{padding:56px 0}.hero{padding:56px 0 48px}}
 </style>
 </head>
 <body>
-  <div class="mesh" id="mesh"></div>
+<header><div class="wrap nav">
+<a class="logo" href="#">danielszk<span>.</span>dev</a>
+<nav><a href="#obras">Obras</a><a href="#pacotes">Pacotes</a><a href="#processo">Processo</a><a href="#faq">FAQ</a></nav>
+<a class="btn small" href="https://wa.me/5511992710270?text=Oi%2C%20quero%20um%20site%20pro%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">WhatsApp</a>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Sites · CRM de WhatsApp · Automação</p>
+<h1>Seu negócio no ar, <em>vendendo</em> pelo WhatsApp.</h1>
+<p class="lead">Crio sites profissionais e sistemas de atendimento para pequenos negócios. Você vê o protótipo no seu celular e aprova antes de ir ao ar — sem mistério, sem taxa escondida e com suporte depois da entrega.</p>
+<div class="hero-cta">
+<a class="btn" href="https://wa.me/5511992710270?text=Oi%2C%20quero%20um%20site%20pro%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">Pedir orçamento grátis</a>
+<a class="btn ghost" href="#obras">Ver obras entregues</a>
+</div>
+<div class="trust"><span><b>Protótipo antes</b> de fechar</span><span><b>Preço fixo</b> combinado antes</span><span><b>1 projeto por vez</b>, atenção total</span><span><b>Suporte</b> depois da entrega</span></div>
+</div></div>
 
-  <header id="header">
-    <div class="container" style="display:flex;justify-content:space-between;align-items:center;width:100%;">
-      <a href="#" class="logo" aria-label="danielszk desenvolvedor">daniel<span style="color:var(--accent)">szk</span> desenvolvedor</a>
-      <nav class="nav" id="nav">
-        <a href="#obras">Obras</a>
-        <a href="#processo">Processo</a>
-        <a href="#numeros">Números</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contato">WhatsApp</a>
-      </nav>
-      <button class="btn-wa" onclick="location.href='https://wa.me/5511992710270'" aria-label="falar pelo WhatsApp">WhatsApp</button>
-      <button class="menu-btn" id="menu" aria-label="abrir menu">☰</button>
-    </div>
-  </header>
+<section id="obras"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Obras</p><h2>O que já entreguei</h2>
+<p>Projetos reais, no ar, resolvendo problema de verdade. Nada de cliente inventado nem número forçado.</p></div>
+<div class="grid c2">
+<article class="card"><div class="body"><span class="tag">Site + Google + SEO</span>
+<h3>Arruma Fone — conserto de celular</h3>
+<p>Site do serviço com perfil de empresa no Google e SEO local trabalhado. O negócio recebe cliente pelo Google e fecha pelo WhatsApp, crescendo de forma orgânica.</p>
+<p class="result">Presença local completa: site, Google e WhatsApp trabalhando juntos.</p></div></article>
+<article class="card"><img class="shot" src="public/img/homemdiarista-desktop.png" alt="Site Homem Diarista" loading="lazy"><div class="body"><span class="tag">Site institucional</span>
+<h3>Homem Diarista</h3>
+<p>Site de serviços domésticos feito para transformar visita em pedido de orçamento, com leitura rápida no celular e chamada direta para contato.</p>
+<p class="result">Página leve, direta e pensada para converter.</p></div></article>
+<article class="card"><img class="shot" src="public/img/auladaora-desktop.png" alt="Projeto Aula Daora" loading="lazy"><div class="body"><span class="tag">Página de projeto</span>
+<h3>Aula Daora</h3>
+<p>Página de apresentação de projeto educacional, com identidade própria e conteúdo organizado para quem chega pelo celular.</p>
+<p class="result">Design sob medida, sem template genérico.</p></div></article>
+<article class="card"><div class="body"><span class="tag">Automação + WhatsApp</span>
+<h3>Ofertinhas e CRM de WhatsApp</h3>
+<p>Automação de grupo de ofertas no WhatsApp e CRM para organizar conversas, clientes e follow-up — para nenhum pedido se perder no meio das mensagens.</p>
+<p class="result">Atendimento organizado vira venda que não escapa.</p></div></article>
+</div></div></section>
 
-  <section class="hero" id="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <span class="kicker">Sites e sistemas</span>
-          <h1><span class="h1-wrap grad-text">Seu site ou sistema no ar — feito por quem entrega.</span></h1>
-          <p>Crio sites e sistemas para pequenos negócios e famílias. Do primeiro contato ao site no ar, eu te acompanho. E depois da entrega, continuo respondendo.</p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" onclick="location.href='https://wa.me/5511992710270'"><span class="pulse-dot" aria-hidden="true"></span>Falar pelo WhatsApp</button>
-            <a href="#obras" class="btn btn-ghost">Ver obras</a>
-          </div>
-        </div>
-        <div class="hero-3d" aria-label="mockup 3D flutuante" role="img" aria-roledescription="obra 3D" id="hero3d">
-          <canvas id="hero-canvas"></canvas>
-          <div class="hero-fallback" id="hero-fallback">
-            <div class="fb-3d">
-              <div class="fb-dev">
-                <div class="fb-screen"></div>
-                <div class="fb-base"></div>
-                <div class="fb-ring"></div>
-              </div>
-            </div>
-            <div class="fb-texto">3D em CSS — WebGL indisponível</div>
-            <div class="fb-pixel"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="pacotes" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Pacotes</p><h2>Escolha o tamanho do passo</h2>
+<p>Todo pacote começa com protótipo no seu celular e preço fixo fechado antes de começar. Você sabe exatamente o que está incluído.</p></div>
+<div class="grid c3">
+<article class="card pack"><span class="tag">Para começar</span><h3>Site Essencial</h3>
+<p class="price-note">Para quem precisa existir no Google e receber pedido pelo WhatsApp.</p>
+<ul><li>Site profissional responsivo</li><li>Botão de WhatsApp em tudo</li><li>Textos revisados com você</li><li>Domínio seu, no ar</li></ul>
+<a class="btn ghost" href="https://wa.me/5511992710270?text=Oi%2C%20quero%20o%20pacote%20Site%20Essencial" target="_blank" rel="noopener">Quero esse</a></article>
+<article class="card pack featured"><span class="tag">Mais pedido</span><h3>Site + Presença no Google</h3>
+<p class="price-note">Para negócio local que quer ser achado por quem procura na região.</p>
+<ul><li>Tudo do Site Essencial</li><li>Perfil de empresa no Google</li><li>SEO local básico</li><li>Páginas de serviço</li></ul>
+<a class="btn" href="https://wa.me/5511992710270?text=Oi%2C%20quero%20o%20pacote%20Site%20%2B%20Google" target="_blank" rel="noopener">Quero esse</a></article>
+<article class="card pack"><span class="tag">Recorrente</span><h3>Site + CRM de WhatsApp</h3>
+<p class="price-note">Para quem recebe muita mensagem e não pode perder cliente.</p>
+<ul><li>Tudo do pacote anterior</li><li>CRM para organizar conversas</li><li>Automações de atendimento</li><li>Suporte e ajustes mensais</li></ul>
+<a class="btn ghost" href="https://wa.me/5511992710270?text=Oi%2C%20quero%20o%20pacote%20Site%20%2B%20CRM" target="_blank" rel="noopener">Quero esse</a></article>
+</div></div></section>
 
-  <section id="obras" aria-label="Obras reais">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">O que já entreguei</span>
-        <h2>O que já entreguei</h2>
-        <p>Projetos reais que estão no ar. Cada um resolve um problema de verdade para quem encomendou.</p>
-      </div>
-      <div class="grid-obras" id="grid-obras">
-        <!-- preenchido via JS -->
-      </div>
-      <p class="obras-note">Não há clientes inventados nem números forçados. Cada link abaixo leva ao ar, ao repositório ou ao terminal.</p>
-    </div>
-  </section>
+<section id="processo"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">Processo</p><h2>Do WhatsApp ao no ar</h2>
+<p>Três passos, sem enrolação. Você acompanha tudo pelo celular.</p></div>
+<div class="grid c3">
+<article class="card step"><span class="num">01</span><h3>Conversa</h3><p>Você me conta pelo WhatsApp o que o negócio precisa. Alinhamos objetivo, público e o pacote certo — com preço fixo na mesa.</p></article>
+<article class="card step"><span class="num">02</span><h3>Protótipo</h3><p>Mostro o protótipo no seu celular para você navegar, pedir ajuste e aprovar antes de qualquer coisa ir ao ar.</p></article>
+<article class="card step"><span class="num">03</span><h3>No ar</h3><p>Publico no seu domínio, deixo tudo funcionando e continuo respondendo depois da entrega para ajustes e suporte.</p></article>
+</div></div></section>
 
-  <section id="processo" class="processo" aria-label="Como funciona">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">Como funciona</span>
-        <h2>Do WhatsApp ao no ar.</h2>
-        <p>Conversamos pelo WhatsApp, eu mostro um protótipo no seu celular para aprovar, então colocamos no ar. Sem mistério.</p>
-      </div>
-      <div class="steps reveal">
-        <article class="step">
-          <span class="step-num">01</span>
-          <h3>Conversa</h3>
-          <p>Você me conta pelo WhatsApp o que precisa. Alinhamos o que o site ou sistema deve fazer e para quem é.</p>
-          <a href="https://wa.me/5511992710270" class="cta">Iniciar conversa<span>→</span></a>
-        </article>
-        <article class="step">
-          <span class="step-num">02</span>
-          <h3>Protótipo</h3>
-          <p>Mostro um protótipo no seu celular para você navegar e aprovar antes de colocar no ar.</p>
-          <a href="https://wa.me/5511992710270" class="cta">Ver protótipo<span>→</span></a>
-        </article>
-        <article class="step">
-          <span class="step-num">03</span>
-          <h3>No ar</h3>
-          <p>Coloco no ar com o domínio seu e entrego tudo funcionando. Depois, continuo respondendo se precisar de ajustes.</p>
-          <a href="https://wa.me/5511992710270" class="cta">Levar ao ar<span>→</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
+<section id="faq" class="faq" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">FAQ</p><h2>O que você ainda pergunta</h2></div>
+<details><summary>Sou iniciante, dá para contratar?</summary><p>Dá. Explico cada etapa em português claro, sem sigla desnecessária, e você testa o protótipo no celular antes de fechar.</p></details>
+<details><summary>Quanto custa um site?</summary><p>Depende do escopo e do pacote. Depois da primeira conversa pelo WhatsApp, envio preço fixo com tudo que está incluído — sem taxa escondida e sem surpresa no meio do caminho.</p></details>
+<details><summary>Quanto tempo leva?</summary><p>Site institucional costuma ficar no ar em semanas, não meses. O protótipo chega rápido; o restante é ajuste até você aprovar.</p></details>
+<details><summary>E depois da entrega?</summary><p>Continuo respondendo. Ajusto texto, troco imagem e corrijo o que for preciso. No pacote com CRM, suporte e ajustes fazem parte da mensalidade.</p></details>
+<details><summary>Você faz só site?</summary><p>Não. Também monto CRM de WhatsApp, automações de atendimento e sistemas sob medida para pequeno negócio.</p></details>
+</div></section>
 
-  <section id="numeros" aria-label="Números">
-    <div class="container">
-      <div class="section-head reveal" style="text-align:center;">
-        <span class="kicker">Resultados</span>
-        <h2>O que entreguei</h2>
-      </div>
-      <div class="numeros reveal" id="numeros">
-        <div class="num"><span class="val" data-target="1">1</span><span class="label">projeto por vez, com atenção total</span></div>
-        <div class="num"><span class="val" data-target="5">5</span><span class="label">anos criando para a web</span></div>
-        <div class="num"><span class="val" data-target="2559">2559</span><span class="label">APIs públicas no catálogo que mantenho</span></div>
-        <div class="num"><span class="val" data-target="100">100</span><span class="label">/100 de desempenho no ArrumaFone</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" class="faq" aria-label="Perguntas frequentes">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="kicker">Perguntas frequentes</span>
-        <h2>O que você ainda pergunta.</h2>
-      </div>
-      <div class="faq-grid reveal">
-        <details>
-          <summary>Sou iniciante, dá para contratar?</summary>
-          <div class="faq-answer">Dá. Explico cada etapa em português claro, sem sigla desnecessária, e entrego um protótipo no celular para você testar antes de fechar.</div>
-        </details>
-        <details>
-          <summary>Quanto custa um site?</summary>
-          <div class="faq-answer">Depende do escopo. Depois da primeira conversa pelo WhatsApp, envio um preço fixo com o que está incluído — sem taxa escondida.</div>
-        </details>
-        <details>
-          <summary>Quanto tempo leva?</summary>
-          <div class="faq-answer">Um site institucional costuma ficar no ar em semanas, não meses. O protótipo chega rápido; o restante é ajuste até aprovar.</div>
-        </details>
-        <details>
-          <summary>E depois da entrega?</summary>
-          <div class="faq-answer">Continuo respondendo. Ajusto texto, troco imagem, corrigo o que for preciso. Você não fica sem suporte depois da entrega.</div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section id="contato" class="final">
-    <div class="container">
-      <h2>Vamos colocar seu projeto <span class="accent">no ar</span>?</h2>
-      <p>Mande o briefing pelo WhatsApp. Primeira conversa é grátis e sem compromisso.</p>
-      <div class="final-actions">
-        <a class="wa-big" href="https://wa.me/5511992710270" aria-label="falar pelo WhatsApp">Falar pelo WhatsApp</a>
-        <a class="btn btn-ghost">github.com/danielszki</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <div class="foot-grid">
-        <div class="foot-brand">daniel<span class="mono">szk</span> desenvolvedor</div>
-        <div class="foot-col">
-          <h4>Onde encontrar</h4>
-          <ul>
-            <li><a href="https://github.com/danielszki" target="_blank" rel="noopener">github.com/danielszki</a></li>
-            <li><a href="https://danielszk.vercel.app" target="_blank" rel="noopener">danielszk.vercel.app</a></li>
-          </ul>
-        </div>
-        <div class="foot-col">
-          <h4>Stack</h4>
-          <ul>
-            <li><span class="mono">Next.js</span> · <span class="mono">Astro</span></li>
-            <li><span class="mono">React</span> · <span class="mono">Supabase</span></li>
-            <li><span class="mono">Clerk</span> · <span class="mono">Vercel</span></li>
-            <li><span class="mono">Python</span> · <span class="mono">Node.js</span></li>
-            <li><span class="mono">GitHub Actions</span> · <span class="mono">Linux</span></li>
-          </ul>
-        </div>
-      </div>
-      <p class="foot-note">WhatsApp: <code style="font-size:11px;color:var(--text-dim)">https://wa.me/5511992710270</code></p>
-    </div>
-  </footer>
-
-  <script>
-    /* ---------- reduced motion helper ---------- */
-    const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',(e)=>{ REDUCED && location.reload(); });
-
-    /* ---------- Three.js hero 3D ---------- */
-    (function(){
-      const canvas = document.getElementById('hero-canvas');
-      const fallback = document.getElementById('hero-fallback');
-      const container = document.getElementById('hero3d');
-      const fallbackMsg = fallback ? fallback.querySelector('.fb-texto') : null;
-      const fbDev = fallback ? fallback.querySelector('.fb-dev') : null;
-      let scene,camera,renderer,obj,particles,mouse={x:0,y:0},raf;
-      let loaded=false, retry=0;
-      const MAX_RETRY=5;
-      function showFallback(msg){
-        if(fallback){ fallback.style.display='flex'; }
-        if(fallbackMsg && msg) fallbackMsg.textContent=msg;
-      }
-      function hideFallback(){ if(fallback) fallback.style.display='none'; }
-      // mouse relativo ao container do 3D (não à janela inteira)
-      function updateMouse(e){
-        if(!container) return;
-        const r=container.getBoundingClientRect();
-        const cx=(e.clientX-r.left)/r.width-0.5;
-        const cy=(e.clientY-r.top)/r.height-0.5;
-        mouse.x=cx*1.4;
-        mouse.y=cy*1.4;
-      }
-      function initThree(){
-        if(!canvas || typeof THREE==='undefined'){ showFallback('Three.js não carregou'); return; }
-        // espera o canvas ter tamanho real (CSS pode ainda não estar aplicado)
-        if(canvas.clientWidth===0 || canvas.clientHeight===0){
-          if(retry<MAX_RETRY){ retry++; setTimeout(initThree,150); return; }
-          showFallback('Canvas sem tamanho'); return;
-        }
-        // verifica suporte a WebGL
-        let gl;
-        try{ gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl'); }catch(e){ gl=null; }
-        if(!gl){ showFallback('WebGL não disponível — visual 3D em CSS'); return; }
-        try{
-          scene=new THREE.Scene();
-          camera=new THREE.PerspectiveCamera(45,canvas.clientWidth/canvas.clientHeight||1,0.1,100);
-          camera.position.z=4.6;
-          renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
-          renderer.setSize(canvas.clientWidth,canvas.clientHeight);
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-          renderer.setClearColor(0x050510,0);
-          // luz
-          const al=new THREE.AmbientLight(0xffffff,0.5); scene.add(al);
-          const pl1=new THREE.PointLight(0x22d3ee,1.5,12); pl1.position.set(-3,2,4); scene.add(pl1);
-          const pl2=new THREE.PointLight(0x8b5cf6,1.2,12); pl2.position.set(3,-1,5); scene.add(pl2);
-          // objeto: "dispositivo" estilizado (tela + base) com geometria
-          const group=new THREE.Group();
-          const tela=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.0,0.12),new THREE.MeshStandardMaterial({color:0x0a0a17,metalness:0.6,roughness:0.25,emissive:0x050510,emissiveIntensity:0.4}));
-          const base=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.14,0.6),new THREE.MeshStandardMaterial({color:0x111122,metalness:0.8,roughness:0.2}));
-          base.position.y=-0.62;
-          const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.42,0.92),new THREE.MeshBasicMaterial({color:0x22d3ee,transparent:true,opacity:0.35}));
-          screen.position.z=0.07;
-          group.add(tela);group.add(base);group.add(screen);
-          // anel decorativo rotativo
-          const ring=new THREE.Mesh(new THREE.TorusGeometry(0.78,0.02,16,100),new THREE.MeshStandardMaterial({color:0x8b5cf6,emissive:0x8b5cf6,emissiveIntensity:0.6}));
-          ring.rotation.x=Math.PI/2;
-          group.add(ring);
-          scene.add(group);
-          obj=group;
-          // partículas
-          const pts=700; const geo=new THREE.BufferGeometry(); const pos=new Float32Array(pts*3);
-          for(let i=0;i<pts*3;i+=3){pos[i]=(Math.random()-0.5)*14;pos[i+1]=(Math.random()-0.5)*10;pos[i+2]=(Math.random()-0.5)*14;}
-          geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-          const mat=new THREE.PointsMaterial({color:0x22d3ee,size:0.04,transparent:true,opacity:0.55,sizeAttenuation:true});
-          particles=new THREE.Points(geo,mat); scene.add(particles);
-          loaded=true;
-          hideFallback();
-          animate();
-        }catch(e){
-          console.error('Three.js init error:',e);
-          showFallback('Erro ao iniciar 3D');
-        }
-      }
-      function animate(){
-        if(loaded && obj){
-          const t=performance.now()*0.001;
-          obj.rotation.y=Math.sin(t*0.35)*0.18 + mouse.x*0.12;
-          obj.rotation.x=Math.cos(t*0.25)*0.10 + mouse.y*0.10;
-          obj.position.y=Math.sin(t*1.2)*0.12;
-          if(particles){ particles.rotation.y=t*0.06; particles.rotation.x=Math.sin(t*0.4)*0.08; }
-          renderer.render(scene,camera);
-        }
-        // anima fallback CSS 3D quando WebGL não está ativo
-        if(fbDev && !loaded){
-          const t=performance.now()*0.001;
-          fbDev.style.transform=`rotateX(${(10+mouse.y*30)}deg) rotateY(${(mouse.x*40)}deg) translateY(${Math.sin(t*1.2)*8}px)`;
-        }
-        raf=requestAnimationFrame(animate);
-      }
-      function resize(){
-        if(!loaded) return;
-        camera.aspect=canvas.clientWidth/(canvas.clientHeight||1);
-        camera.updateProjectionMatrix();
-        renderer.setSize(canvas.clientWidth,canvas.clientHeight);
-      }
-      window.addEventListener('mousemove',updateMouse);
-      window.addEventListener('resize',resize);
-      // Tenta Three.js local primeiro, depois CDN como fallback
-      const THREESRC='./assets/js/three.min.js';
-      const THREESRC2='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-      const THREESRC3='https://unpkg.com/three@0.128.0/build/three.min.js';
-      let tried=0;
-      function tryThree(src){
-        const s=document.createElement('script'); s.src=src;
-        s.onload=()=>{ setTimeout(initThree,100); }; // pequeno delay para garantir CSS aplicado
-        s.onerror=()=>{ tried++; if(tried<3) tryThree(['',THREESRC2,THREESRC3][tried]); else showFallback('Three.js falhou ao carregar'); };
-        document.head.appendChild(s);
-      }
-      tryThree(THREESRC);
-    })();
-
-    /* ---------- dados obras (reais, sem clientes inventados) ---------- */
-    const obras=[
-      {nome:'Homem Diarista',desc:'Site de limpeza profissional, com SEO para aparecer no Google.',stack:'Site · Limpeza',link:'https://github.com/danielszki',img:'./public/img/homemdiarista-desktop.png',tipo:'web'},
-      {nome:'AulaDaora / Kizuna',desc:'Árvore da Família Kato: 122 pessoas em 6 gerações, para você explorar a história da família.',stack:'Site · Família',link:'https://github.com/danielszki',img:'./public/img/auladaora-desktop.png',tipo:'web'},
-      {nome:'ArrumaFone',desc:'Site de conserto de celular no ar, com nota 100/100 de desempenho.',stack:'Site · Conserto',link:'https://github.com/danielszki',img:'./public/img/software-developer-desk-laptop-night-war-01-1600.jpg',tipo:'web'},
-      {nome:'Smart Wallet Terminal',desc:'Aplicativo de análise para Linux, empacotado como .deb para instalar fácil.',stack:'App · Linux',link:'https://github.com/danielszki',img:'./public/img/software-developer-desk-laptop-night-war-02-1600.jpg',tipo:'app'},
-      {nome:'Catálogo de APIs públicas',desc:'Catálogo com 2.559 APIs públicas, hospedado de graça no GitHub Pages.',stack:'Catálogo · APIs',link:'https://github.com/danielszki',img:'./public/img/software-developer-desk-laptop-night-war-03-1600.jpg',tipo:'web'},
-      {nome:'Dashboard de métricas',desc:'Painel de administração com gráficos e exportação de dados.',stack:'Painel · Dados',link:'https://github.com/danielszki',img:'./public/img/homemdiarista-desktop.png',tipo:'web'}
-    ];
-    (function(){
-      const grid=document.getElementById('grid-obras');
-      if(!grid) return;
-      obras.forEach((o,i)=>{
-        const c=document.createElement('article');
-        c.className='card reveal';
-        c.setAttribute('tabindex','0');
-        c.setAttribute('aria-label','Obra: '+o.nome);
-        c.innerHTML=`
-          <div class="card-vis">
-            <img src="${o.img}" alt="${o.nome}" loading="lazy">
-            <div class="card-mock">${o.tipo}</div>
-          </div>
-          <div class="card-body">
-            <span class="stack">${o.stack}</span>
-            <h3>${o.nome}</h3>
-            <p>${o.desc}</p>
-            <span class="chip sel">${o.tipo}</span>
-          </div>
-        `;
-        c.addEventListener('click',()=>{ if(o.link) location.href=o.link; });
-        c.addEventListener('keydown',(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(o.link) location.href=o.link; } });
-        grid.appendChild(c);
-        setTimeout(()=>c.classList.add('visible'),60+i*70);
-      });
-    })();
-
-    /* ---------- scroll reveal global ---------- */
-    (function(){
-      const obs=new IntersectionObserver((entries)=>{
-        entries.forEach(en=>{
-          if(en.isIntersecting){ en.target.classList.add('visible'); obs.unobserve(en.target); }
-        });
-      },{threshold:REDUCED?0.05:0.12,rootMargin:'0px 0px -8% 0px'});
-      document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-      if(REDUCED){ document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible')); }
-    })();
-
-    /* ---------- contadores animados ---------- */
-    (function(){
-      const obs=new IntersectionObserver((entries)=>{
-        entries.forEach(en=>{
-          if(!en.isIntersecting) return;
-          const el=en.target; const target=+el.getAttribute('data-target');
-          if(REDUCED){ el.textContent=target; obs.unobserve(el); return; }
-          let start=0,dur=1100,startTime=null;
-          const ease=(t)=>t<0.5?4*t*t*t:(t-1)*(2*t-2)*(2*t-2)+1;
-          const raf=(now)=>{ if(!startTime) startTime=now; const p=Math.min((now-startTime)/dur,1); el.textContent=Math.floor(start+(target-start)*ease(p)); if(p<1) requestAnimationFrame(raf); else { el.textContent=target; obs.unobserve(el); } };
-          requestAnimationFrame(raf);
-        });
-      },{threshold:0.35});
-      document.querySelectorAll('.val[data-target]').forEach(el=>obs.observe(el));
-    })();
-
-    /* ---------- header blur ao rolar ---------- */
-    (function(){
-      const header=document.getElementById('header');
-      let t; window.addEventListener('scroll',()=>{
-        clearTimeout(t); t=setTimeout(()=>{ header.classList.toggle('blur',window.scrollY>40); },40);
-      });
-    })();
-
-    /* ---------- menu mobile ---------- */
-    (function(){
-      const btn=document.getElementById('menu'), nav=document.getElementById('nav');
-      if(!btn||!nav) return;
-      let open=false; btn.addEventListener('click',()=>{
-        open=!open; nav.style.display=open?'flex':'none'; nav.style.flexDirection='column'; nav.style.position='absolute'; nav.style.top='60px'; nav.style.right='0'; nav.style.background='rgba(5,5,16,0.9)'; nav.style.padding='20px'; nav.style.borderRadius='12px'; nav.style.border='1px solid var(--border)'; btn.setAttribute('aria-expanded',open);
-      });
-    })();
-  </script>
+<section class="cta-final"><div class="wrap">
+<h2>Vamos colocar seu projeto no ar?</h2>
+<p>Mande o briefing pelo WhatsApp. A primeira conversa é grátis e sem compromisso — você sai dela sabendo o que dá para fazer e quanto custa.</p>
+<a class="btn" href="https://wa.me/5511992710270?text=Oi%2C%20quero%20colocar%20meu%20projeto%20no%20ar" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+</div></section>
+</main>
+<footer><div class="wrap foot">
+<span class="logo">danielszk<span>.</span>dev</span>
+<span>Next.js · Astro · React · Supabase · Python · Node.js · Vercel</span>
+<a href="https://github.com/danielszki" target="_blank" rel="noopener">github.com/danielszki</a>
+</div></footer>
+<a class="btn float-wa" href="https://wa.me/5511992710270?text=Oi%2C%20quero%20um%20or%C3%A7amento" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">WhatsApp</a>
 </body>
 </html>
