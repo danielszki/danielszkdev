@@ -81,8 +81,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 .float-wa{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 @media(max-width:860px){.grid.c3,.grid.c2{grid-template-columns:1fr}.nav nav{display:none}section{padding:56px 0}.hero{padding:56px 0 48px}}
 
-.hero canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;opacity:.72;pointer-events:none}
+.hero canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;opacity:.62;pointer-events:none}
 .hero .wrap{position:relative;z-index:2}
+.hero .lead{text-shadow:0 2px 16px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.9)}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 .card{transition:transform .25s ease,border-color .25s ease;transform-style:preserve-3d;will-change:transform}
@@ -237,13 +238,13 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
       pts.push(new THREE.Vector3(cx+Math.cos(t)*rx,cy+Math.sin(t)*ry,cz));}
     return pts;
   }
-  var centerX = window.innerWidth < 720 ? .85 : 3.35;
-  var baseScale = window.innerWidth < 720 ? .46 : 1.02;
+  var centerX = window.innerWidth < 720 ? 1.15 : 3.35;
+  var baseScale = window.innerWidth < 720 ? .42 : 1.02;
   var planet = new THREE.Group(); planet.position.x = centerX; planet.rotation.set(.95,0,-.22); planet.scale.setScalar(baseScale);
   var ringSpin=new THREE.Group(); planet.add(ringSpin); scene.add(planet);
   part(ringSpin,new THREE.TorusGeometry(2.65,.74,14,88),0x7c5cff,.03,0,0,-.12);
-  solidPart(ringSpin,new THREE.TorusGeometry(2.65,.5,28,110),0xb96a25,.78,0,0,0);
-  var frosting=solidPart(ringSpin,new THREE.TorusGeometry(2.65,.53,28,110),0xe83e8c,.84,0,0,.24,1,1,.58);
+  solidPart(ringSpin,new THREE.TorusGeometry(2.65,.58,28,110),0xb96a25,.78,0,0,0);
+  var frosting=solidPart(ringSpin,new THREE.TorusGeometry(2.65,.5,28,110),0xe83e8c,.84,0,0,.28,.96,.96,.58);
   part(ringSpin,new THREE.TorusGeometry(1.62,.07,10,80),0x4dd8ff,.08,0,0,.3);
   part(ringSpin,new THREE.TorusGeometry(3.68,.045,8,110),0xffb36b,.12,0,0,-.05);
   var sprinkleColors=[0x4dd8ff,0xffe14d,0xff8fc7,0x9d8cff,0xff8a4d,0xffffff];
