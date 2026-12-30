@@ -208,12 +208,55 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
   var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
   var scene=new THREE.Scene();
   var camera=new THREE.PerspectiveCamera(55,1,.1,100); camera.position.z=9;
-  var knot=new THREE.Mesh(new THREE.TorusKnotGeometry(2.1,.55,140,18),
-    new THREE.MeshBasicMaterial({color:0x7c5cff,wireframe:true,transparent:true,opacity:.34}));
-  knot.position.x=3.4; scene.add(knot);
-  var ring=new THREE.Mesh(new THREE.TorusGeometry(3.4,.02,8,120),
-    new THREE.MeshBasicMaterial({color:0x4dd8ff,transparent:true,opacity:.5}));
-  ring.position.x=3.4; ring.rotation.x=1.1; scene.add(ring);
+  // planeta rosquinha girando, com cabeca cartoon babando no meio (homenagem desenhada com primitivas)
+  var planet = new THREE.Group(); planet.position.x = 3.3; planet.rotation.x = .42; scene.add(planet);
+  var dough = new THREE.Mesh(new THREE.TorusGeometry(2.25,.78,26,90),
+    new THREE.MeshStandardMaterial({color:0xe8a860,roughness:.75}));
+  planet.add(dough);
+  var frosting = new THREE.Mesh(new THREE.TorusGeometry(2.25,.8,26,90),
+    new THREE.MeshStandardMaterial({color:0xff6fae,roughness:.35}));
+  frosting.scale.set(1,1,.55); frosting.position.z=.34; planet.add(frosting);
+  var sprinkleColors=[0x4dd8ff,0xffe14d,0xffffff,0x9d8cff,0xff8a4d];
+  for(var s=0;s<130;s++){
+    var a=Math.random()*Math.PI*2, b=(Math.random()-.5)*1.5;
+    var R=2.25+Math.cos(b)*.8;
+    var sp=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.16,6),
+      new THREE.MeshStandardMaterial({color:sprinkleColors[s%5],roughness:.4}));
+    sp.position.set(Math.cos(a)*R,Math.sin(a)*R,.34+Math.sin(b)*.45);
+    sp.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
+    planet.add(sp);
+  }
+  var head = new THREE.Group(); scene.add(head); head.position.x=3.3;
+  var skin = new THREE.MeshStandardMaterial({color:0xffd90f,roughness:.55});
+  var skull = new THREE.Mesh(new THREE.SphereGeometry(.95,36,28), skin);
+  skull.scale.set(.92,1.12,.95); head.add(skull);
+  var muzzle = new THREE.Mesh(new THREE.SphereGeometry(.55,28,20),
+    new THREE.MeshStandardMaterial({color:0xf2c46d,roughness:.6}));
+  muzzle.scale.set(1.05,.72,.8); muzzle.position.set(0,-.42,.62); head.add(muzzle);
+  [-.3,.3].forEach(function(x){
+    var eye=new THREE.Mesh(new THREE.SphereGeometry(.27,24,18),
+      new THREE.MeshStandardMaterial({color:0xffffff,roughness:.25}));
+    eye.position.set(x,.34,.78); head.add(eye);
+    var pupil=new THREE.Mesh(new THREE.SphereGeometry(.07,14,10),
+      new THREE.MeshBasicMaterial({color:0x111111}));
+    pupil.position.set(x+.05,.3,1.02); head.add(pupil);
+  });
+  var nose=new THREE.Mesh(new THREE.SphereGeometry(.16,18,14),skin);
+  nose.scale.set(.8,1.25,.8); nose.position.set(0,.02,.95); head.add(nose);
+  var mouth=new THREE.Mesh(new THREE.TorusGeometry(.3,.07,10,28,Math.PI),
+    new THREE.MeshStandardMaterial({color:0x8a5a2b,roughness:.6}));
+  mouth.position.set(0,-.48,1.02); mouth.rotation.z=Math.PI; head.add(mouth);
+  var drool=new THREE.Mesh(new THREE.SphereGeometry(.09,14,12),
+    new THREE.MeshStandardMaterial({color:0xbfe9ff,transparent:true,opacity:.85,roughness:.1}));
+  drool.scale.set(.7,1.7,.7); drool.position.set(.24,-.95,.95); head.add(drool);
+  [-.18,.16].forEach(function(x,i){
+    var hair=new THREE.Mesh(new THREE.TorusGeometry(.34,.028,8,24,Math.PI*.8),
+      new THREE.MeshBasicMaterial({color:0x222222}));
+    hair.position.set(x,1.02,0); hair.rotation.z=i?-.5:.5; head.add(hair);
+  });
+  scene.add(new THREE.AmbientLight(0xffffff,.75));
+  var key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(5,6,8); scene.add(key);
+  var rim=new THREE.PointLight(0x7c5cff,28,30); rim.position.set(-4,2,5); scene.add(rim);
   var pts=[]; for(var i=0;i<420;i++){pts.push((Math.random()-.5)*22,(Math.random()-.5)*12,(Math.random()-.5)*8);}
   var pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
   var stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0x9d8cff,size:.045,transparent:true,opacity:.8}));
@@ -224,8 +267,11 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
   resize(); window.addEventListener('resize',resize);
   var t=0;
   (function loop(){requestAnimationFrame(loop);t+=.005;
-    knot.rotation.x=t*.7;knot.rotation.y=t;
-    ring.rotation.z=t*.5; stars.rotation.y=t*.12;
+    planet.rotation.z=t*.55; planet.position.y=Math.sin(t*1.4)*.16;
+    head.rotation.y=Math.sin(t*.8)*.28; head.rotation.z=Math.sin(t*1.1)*.06;
+    head.position.y=Math.sin(t*1.4)*.16;
+    drool.scale.y=1.4+Math.sin(t*3.2)*.55; drool.position.y=-.92-Math.abs(Math.sin(t*3.2))*.12;
+    stars.rotation.y=t*.12;
     camera.position.x=mx*1.4;camera.position.y=-my*1.0;camera.lookAt(1.2,0,0);
     renderer.render(scene,camera);})();
 })();
