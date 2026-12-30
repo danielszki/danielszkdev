@@ -81,14 +81,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 .float-wa{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 @media(max-width:860px){.grid.c3,.grid.c2{grid-template-columns:1fr}.nav nav{display:none}section{padding:56px 0}.hero{padding:56px 0 48px}}
 
-.hero canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;opacity:.42;pointer-events:none}
-.homer2d{position:absolute;z-index:1;left:64.5%;top:50%;width:240px;max-width:34vw;aspect-ratio:340/390;height:auto;overflow:visible;pointer-events:none;transform:translate(-50%,-52%);opacity:.72;filter:drop-shadow(0 0 18px rgba(124,92,255,.3));animation:homerFloat 5.5s ease-in-out infinite}
-.homer2d .drool2d{transform-origin:132px 306px;animation:droolDrip 2.4s ease-in-out infinite}
-.homer2d .ring-front{stroke-dasharray:12 16;animation:ringDash 7s linear infinite}
-@keyframes homerFloat{0%,100%{transform:translate(-50%,-52%) rotate(-1deg)}50%{transform:translate(-50%,-55%) rotate(1deg)}}
-@keyframes droolDrip{0%,100%{transform:translateY(0) scaleY(.92);opacity:.75}50%{transform:translateY(7px) scaleY(1.08);opacity:1}}
-@keyframes ringDash{to{stroke-dashoffset:-280}}
-@media(max-width:860px){.homer2d{left:58.5%;top:48%;width:150px;max-width:42vw;opacity:.68}}
+.hero canvas#bg3d{position:absolute;inset:0;width:100%;height:100%;opacity:.62;pointer-events:none}
 .hero .wrap{position:relative;z-index:2}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -99,7 +92,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-s
 .marquee b{color:var(--accent2)}
 @keyframes slide{to{transform:translateX(-50%)}}
 h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.reveal{opacity:1;transform:none;transition:none}.homer2d,.homer2d .drool2d,.homer2d .ring-front{animation:none}}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -109,38 +102,7 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
 <a class="btn small" href="https://wa.me/5511992710270?text=Oi%2C%20quero%20um%20site%20pro%20meu%20neg%C3%B3cio" target="_blank" rel="noopener">WhatsApp</a>
 </div></header>
 <main>
-<div class="hero"><canvas id="bg3d" aria-hidden="true"></canvas><svg class="homer2d" viewBox="0 0 340 390" aria-hidden="true" focusable="false">
-<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<g>
-<g transform="translate(170 195) scale(.97 1.07) translate(-170 -195)">
-<!-- Perfil espelhado redesenhado a partir da referencia enviada: rosto para a esquerda, boca aberta, lingua e baba; fundo transparente. -->
-<path d="M48 390 C72 348 118 332 158 336 L166 302 L252 302 L264 338 C300 346 326 364 340 390" fill="rgba(255,255,255,.045)" stroke="rgba(220,232,255,.5)" stroke-width="3.5"/>
-<path d="M166 302 L196 348 L226 314 L252 302 L264 338 L226 362 L196 362 L158 336 Z" fill="rgba(255,255,255,.06)" stroke="rgba(220,232,255,.55)" stroke-width="3.5"/>
-<path d="M196 330 L198 268 C232 250 258 214 264 164 C270 108 244 66 198 50 C158 37 116 58 100 98 C90 124 94 150 108 168 C126 190 154 198 178 192 C196 220 198 268 188 306 C190 318 192 326 196 330 Z" fill="rgba(255,217,15,.10)" stroke="rgba(255,223,107,.82)" stroke-width="4"/>
-<path d="M246 82 C262 62 286 66 292 88 C278 84 266 92 260 106 M236 66 C248 44 274 42 286 60 C270 58 256 66 248 82" stroke="rgba(255,223,107,.72)" stroke-width="3.5"/>
-<polyline points="252,150 276,166 250,182 274,198 248,216" stroke="rgba(255,216,77,.62)" stroke-width="3.5"/>
-<ellipse cx="226" cy="204" rx="17" ry="27" fill="rgba(255,217,15,.06)" stroke="rgba(255,223,107,.7)" stroke-width="3.5"/>
-<path d="M218 190 C232 194 234 212 220 220" stroke="rgba(255,223,107,.58)" stroke-width="3"/>
-<ellipse cx="104" cy="224" rx="76" ry="88" transform="rotate(-16 104 224)" fill="rgba(214,178,116,.13)" stroke="rgba(232,199,132,.78)" stroke-width="4"/>
-<path d="M52 196 C76 164 132 156 158 184 C178 206 176 252 154 282 C132 310 94 314 70 292 C46 270 38 228 52 196 Z" fill="rgba(5,8,20,.38)" stroke="rgba(232,199,132,.55)" stroke-width="3.5"/>
-<path d="M58 198 L76 184 L84 202 L98 182 L106 202 L122 180 L130 202 L146 184 L150 208 C120 192 86 192 58 198 Z" fill="rgba(255,255,255,.22)" stroke="rgba(255,255,255,.45)" stroke-width="2.5"/>
-<path d="M68 292 C86 266 128 260 150 282 C158 308 136 328 106 326 C80 324 62 312 68 292 Z" fill="rgba(255,45,85,.30)" stroke="rgba(255,105,135,.68)" stroke-width="3.5"/>
-<g class="drool2d">
-<path d="M112 314 C108 338 114 358 130 372 C146 358 150 336 144 314 C134 324 120 324 112 314 Z" fill="rgba(125,211,252,.48)" stroke="rgba(125,211,252,.95)" stroke-width="4"/>
-<path d="M130 372 C140 382 140 394 130 400 C120 394 120 382 130 372 Z" fill="rgba(125,211,252,.42)" stroke="rgba(125,211,252,.9)" stroke-width="3.5"/>
-</g>
-<path d="M112 150 C96 162 86 176 90 188 C96 200 116 200 128 188" fill="rgba(255,217,15,.08)" stroke="rgba(255,223,107,.78)" stroke-width="4"/>
-<ellipse cx="146" cy="128" rx="34" ry="30" fill="rgba(190,240,255,.16)" stroke="rgba(255,223,107,.9)" stroke-width="4"/>
-<ellipse cx="188" cy="120" rx="30" ry="27" fill="rgba(190,240,255,.14)" stroke="rgba(255,223,107,.85)" stroke-width="4"/>
-<path d="M112 116 L180 104 M160 108 L218 98" stroke="rgba(255,216,77,.82)" stroke-width="5"/>
-<circle cx="132" cy="126" r="6" fill="rgba(83,217,255,.95)" stroke="none"/>
-<circle cx="176" cy="118" r="6" fill="rgba(83,217,255,.95)" stroke="none"/>
-<path d="M150 176 C168 188 184 188 198 178" stroke="rgba(255,223,107,.5)" stroke-width="3"/>
-</g></g>
-<path class="ring-front" d="M-72 206 C42 266 298 266 412 206" stroke="rgba(255,111,174,.34)" stroke-width="6"/>
-<path class="ring-front" d="M-58 220 C52 274 288 274 398 220" stroke="rgba(255,179,107,.2)" stroke-width="3.5"/>
-</g>
-</svg><div class="wrap">
+<div class="hero"><canvas id="bg3d" aria-hidden="true"></canvas><div class="wrap">
 <p class="eyebrow">Sites · CRM de WhatsApp · Automação</p>
 <h1>Seu negócio no ar, <em>vendendo</em> pelo WhatsApp.</h1>
 <p class="lead">Crio sites profissionais e sistemas de atendimento para pequenos negócios. Você vê o protótipo no seu celular e aprova antes de ir ao ar — sem mistério, sem taxa escondida e com suporte depois da entrega.</p>
@@ -247,10 +209,18 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
   var scene=new THREE.Scene();
   var camera=new THREE.PerspectiveCamera(55,1,.1,100); camera.position.z=9;
   // planeta rosquinha em wireframe transparente, com cabeca cartoon babando no meio
-  // homenagem desenhada com primitivas: nada preenchido, so linhas de luz, como uma alma no universo
+  // rosquinha magnifica: massa, cobertura, granulados, gotas, orbitas e brilhos animados
   function ghost(color,opacity){
     return new THREE.MeshBasicMaterial({color:color,wireframe:true,transparent:true,opacity:opacity,
       blending:THREE.AdditiveBlending,depthWrite:false});
+  }
+  function solid(color,opacity,emissive){
+    return new THREE.MeshStandardMaterial({color:color,transparent:true,opacity:opacity,roughness:.32,metalness:.08,
+      emissive:emissive||color,emissiveIntensity:.18,depthWrite:false});
+  }
+  function solidPart(parent,geo,color,opacity,x,y,z,sx,sy,sz){
+    var m=new THREE.Mesh(geo,solid(color,opacity));
+    m.position.set(x,y,z); m.scale.set(sx||1,sy||1,sz||1); parent.add(m); return m;
   }
   function part(parent,geo,color,opacity,x,y,z,sx,sy,sz){
     var m=new THREE.Mesh(geo,ghost(color,opacity));
@@ -267,28 +237,61 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
       pts.push(new THREE.Vector3(cx+Math.cos(t)*rx,cy+Math.sin(t)*ry,cz));}
     return pts;
   }
-  var centerX = window.innerWidth < 720 ? 1.1 : 3.55;
-  var planet = new THREE.Group(); planet.position.x = centerX; planet.rotation.set(1.12,0,-.18);
-  if(window.innerWidth < 720) planet.scale.setScalar(.5);
+  var centerX = window.innerWidth < 720 ? 1.0 : 3.35;
+  var baseScale = window.innerWidth < 720 ? .62 : 1.08;
+  var planet = new THREE.Group(); planet.position.x = centerX; planet.rotation.set(.95,0,-.22); planet.scale.setScalar(baseScale);
   var ringSpin=new THREE.Group(); planet.add(ringSpin); scene.add(planet);
-  part(ringSpin,new THREE.TorusGeometry(2.65,.58,12,72),0x7c5cff,.025,0,0,-.08);
-  part(ringSpin,new THREE.TorusGeometry(2.65,.46,16,80),0xffb36b,.035,0,0,0);
-  var frosting=part(ringSpin,new THREE.TorusGeometry(2.65,.48,16,80),0xff6fae,.055,0,0,.22,1,1,.55);
-  var sprinkleColors=[0x4dd8ff,0xffe14d,0xff8fc7,0x9d8cff,0xff8a4d];
-  for(var s=0;s<95;s++){
-    var a=Math.random()*Math.PI*2, b=(Math.random()-.5)*1.45;
-    var R=2.65+Math.cos(b)*.48;
-    var sp=part(ringSpin,new THREE.CylinderGeometry(.017,.017,.11,5),sprinkleColors[s%5],.1,
-      Math.cos(a)*R,Math.sin(a)*R,.22+Math.sin(b)*.28);
+  part(ringSpin,new THREE.TorusGeometry(2.65,.74,14,88),0x7c5cff,.05,0,0,-.12);
+  solidPart(ringSpin,new THREE.TorusGeometry(2.65,.5,28,110),0xd9903f,.34,0,0,0);
+  part(ringSpin,new THREE.TorusGeometry(2.65,.52,18,96),0xffc36b,.16,0,0,.02);
+  var frosting=solidPart(ringSpin,new THREE.TorusGeometry(2.65,.53,28,110),0xff5fa2,.42,0,0,.24,1,1,.58);
+  part(ringSpin,new THREE.TorusGeometry(2.65,.54,18,96),0xff8fc7,.2,0,0,.27,1,1,.58);
+  part(ringSpin,new THREE.TorusGeometry(1.62,.07,10,80),0x4dd8ff,.28,0,0,.3);
+  part(ringSpin,new THREE.TorusGeometry(3.68,.045,8,110),0xffb36b,.2,0,0,-.05);
+  var sprinkleColors=[0x4dd8ff,0xffe14d,0xff8fc7,0x9d8cff,0xff8a4d,0xffffff];
+  var sprinkles=[];
+  for(var s=0;s<170;s++){
+    var a=Math.random()*Math.PI*2, b=(Math.random()-.5)*1.5;
+    var R=2.65+Math.cos(b)*.5;
+    var sp=solidPart(ringSpin,new THREE.CylinderGeometry(.035,.035,.22,8),sprinkleColors[s%6],.88,
+      Math.cos(a)*R,Math.sin(a)*R,.3+Math.sin(b)*.3);
     sp.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
+    sp.userData.phase=Math.random()*Math.PI*2; sprinkles.push(sp);
   }
-  var halo=part(scene,new THREE.SphereGeometry(1.52,26,18),0x7c5cff,.035,centerX,0,-.15);
+  for(var d=0;d<46;d++){
+    var da=d/46*Math.PI*2, inner=d%2===0;
+    var dr=inner?2.08:3.22, drip=solidPart(ringSpin,new THREE.SphereGeometry(.11+Math.random()*.09,14,10),
+      0xff5fa2,.46,Math.cos(da)*dr,Math.sin(da)*dr,.22);
+    drip.scale.set(1,1.35+Math.random()*1.1,.72); drip.rotation.z=da+Math.PI/2;
+  }
+  var orbitGroup=new THREE.Group(); planet.add(orbitGroup);
+  var orbit1=part(orbitGroup,new THREE.TorusGeometry(3.48,.018,8,140),0x4dd8ff,.42,0,0,0);
+  var orbit2=part(orbitGroup,new THREE.TorusGeometry(3.82,.014,8,140),0x9d8cff,.34,0,0,-.08);
+  var orbit3=part(orbitGroup,new THREE.TorusGeometry(3.18,.012,8,140),0xffb36b,.3,0,0,.08);
+  orbit1.rotation.x=.32; orbit2.rotation.x=-.24; orbit2.rotation.y=.28; orbit3.rotation.y=-.36;
+  for(var o=0;o<36;o++){
+    var oa=o/36*Math.PI*2;
+    solidPart(orbitGroup,new THREE.SphereGeometry(o%6===0?.075:.04,10,8),sprinkleColors[o%6],.85,
+      Math.cos(oa)*3.48,Math.sin(oa)*3.48,Math.sin(oa*3)*.18);
+  }
+  function sparkleCloud(color,count,size,opacity){
+    var arr=[]; for(var i=0;i<count;i++){var aa=Math.random()*Math.PI*2,rr=2.1+Math.random()*1.8;
+      arr.push(Math.cos(aa)*rr,Math.sin(aa)*rr,(Math.random()-.5)*.9);}
+    var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));
+    var pts=new THREE.Points(g,new THREE.PointsMaterial({color:color,size:size,transparent:true,opacity:opacity,
+      blending:THREE.AdditiveBlending,depthWrite:false}));
+    ringSpin.add(pts); return pts;
+  }
+  var sparkles1=sparkleCloud(0x4dd8ff,190,.055,.75);
+  var sparkles2=sparkleCloud(0xff8fc7,150,.045,.65);
+  var halo=part(scene,new THREE.SphereGeometry(1.52,26,18),0x7c5cff,.05,centerX,0,-.15);
+  var coreGlow=solidPart(scene,new THREE.SphereGeometry(1.05,28,20),0x7c5cff,.07,centerX,0,-.2);
   scene.add(new THREE.AmbientLight(0xffffff,.75));
   var key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(5,6,8); scene.add(key);
   var rim=new THREE.PointLight(0x7c5cff,28,30); rim.position.set(-4,2,5); scene.add(rim);
-  var pts=[]; for(var i=0;i<420;i++){pts.push((Math.random()-.5)*22,(Math.random()-.5)*12,(Math.random()-.5)*8);}
+  var pts=[]; for(var i=0;i<650;i++){pts.push((Math.random()-.5)*22,(Math.random()-.5)*12,(Math.random()-.5)*8);}
   var pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
-  var stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0x9d8cff,size:.045,transparent:true,opacity:.55}));
+  var stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0x9d8cff,size:.05,transparent:true,opacity:.7}));
   scene.add(stars);
   var mx=0,my=0;
   window.addEventListener('mousemove',function(e){mx=e.clientX/window.innerWidth-.5;my=e.clientY/window.innerHeight-.5;});
@@ -296,10 +299,22 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
   resize(); window.addEventListener('resize',resize);
   var t=0;
   (function loop(){requestAnimationFrame(loop);t+=.005;
-    planet.rotation.x=1.12+Math.sin(t*.7)*.035;
-    planet.rotation.z=-.18; ringSpin.rotation.z=t*.55; planet.position.y=Math.sin(t*1.4)*.14;
+    planet.rotation.x=.95+Math.sin(t*.7)*.07;
+    planet.rotation.z=-.22+Math.sin(t*.45)*.035; ringSpin.rotation.z=t*.7;
+    planet.position.y=Math.sin(t*1.35)*.18;
+    planet.scale.setScalar(baseScale*(1+Math.sin(t*1.8)*.025));
+    frosting.rotation.z=-t*.1;
+    orbitGroup.rotation.z=-t*.28; orbit1.rotation.x=.32+Math.sin(t*.9)*.12;
+    orbit2.rotation.y=.28+t*.22; orbit3.rotation.y=-.36-t*.18;
+    sparkles1.rotation.z=t*.22; sparkles2.rotation.z=-t*.3;
+    sparkles1.material.opacity=.55+Math.sin(t*3.2)*.25;
+    sparkles2.material.opacity=.45+Math.cos(t*2.7)*.22;
+    for(var j=0;j<sprinkles.length;j++){var sc=1+Math.sin(t*3+sprinkles[j].userData.phase)*.18;
+      sprinkles[j].scale.set(sc,sc,sc); sprinkles[j].rotation.z+=.004;}
     halo.rotation.y=-t*.3; halo.rotation.x=t*.18; halo.position.y=planet.position.y;
-    stars.rotation.y=t*.12;
+    coreGlow.position.y=planet.position.y;
+    coreGlow.scale.setScalar(1+Math.sin(t*2.2)*.12);
+    stars.rotation.y=t*.12; stars.material.opacity=.58+Math.sin(t*1.7)*.16;
     camera.position.x=mx*1.2;camera.position.y=-my*.9;camera.lookAt(centerX*.36,0,0);
     renderer.render(scene,camera);})();
 })();
