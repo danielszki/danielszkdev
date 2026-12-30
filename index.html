@@ -237,10 +237,10 @@ h1 em{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-bac
   part(ringSpin,new THREE.TorusGeometry(2.65,.46,16,80),0xffb36b,.035,0,0,0);
   var frosting=part(ringSpin,new THREE.TorusGeometry(2.65,.48,16,80),0xff6fae,.055,0,0,.22,1,1,.55);
   var sprinkleColors=[0x4dd8ff,0xffe14d,0xff8fc7,0x9d8cff,0xff8a4d];
-  for(var s=0;s<95;s++){
+  for(var s=0;s<160;s++){
     var a=Math.random()*Math.PI*2, b=(Math.random()-.5)*1.45;
     var R=2.65+Math.cos(b)*.48;
-    var sp=part(ringSpin,new THREE.CylinderGeometry(.017,.017,.11,5),sprinkleColors[s%5],.1,
+    var sp=part(ringSpin,new THREE.CylinderGeometry(.02,.02,.13,5),sprinkleColors[s%5],.16,
       Math.cos(a)*R,Math.sin(a)*R,.22+Math.sin(b)*.28);
     sp.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
   }
